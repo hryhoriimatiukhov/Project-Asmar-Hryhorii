@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Collection | Teyvat & Solaris</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <%- include('header') %>
+
+    <main class="container">
+        <section class="page-heading">
+            <h1>My Collection</h1>
+            <p>Your personal collection of characters from both worlds.</p>
+        </section>
+
+        <% if (collection.length === 0) { %>
+            <div class="empty-state">
+                <h2>Your collection is empty</h2>
+                <p>Visit the character catalogue and add your favourite characters.</p>
+                <a href="/characters" class="button">Explore Characters</a>
+            </div>
+        <% } else { %>
+
+            <div class="characters-grid">
+                <% collection.forEach(character => { %>
+                    <article class="character-card">
+                        <div class="character-info">
+                            <span class="game-name"><%= character.game_name %></span>
+                            <h2><%= character.name %></h2>
+                            <p><%= character.element %> · <%= character.weapon_type %></p>
+                            <p>Rarity: <%= character.rarity %> ★</p>
+                            <p>Level: <%= character.level %></p>
+                            <p>Status: <%= character.status %></p>
+                        </div>
+                    </article>
+                <% }) %>
+            </div>
+
+        <% } %>
+    </main>
+
+</body>
+</html>

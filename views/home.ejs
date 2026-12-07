@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teyvat & Solaris</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<%- include('header') %>
+
+    <main>
+        <h2>Welcome to Teyvat & Solaris</h2>
+
+        <p>Explore characters from your favourite games
+           and manage your personal collection.</p>
+
+        <h3>Available Games</h3>
+
+        <% if (games.length === 0) { %>
+            <p>No games available yet.</p>
+        <% } else { %>
+            <% games.forEach(game => { %>
+                <div class="game-card">
+                    <h4><%= game.game_name %></h4>
+                    <p><%= game.description %></p>
+                </div>
+            <% }) %>
+        <% } %>
+    </main>
+</body>
+</html>

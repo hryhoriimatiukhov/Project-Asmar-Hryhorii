@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character Catalogue | Teyvat & Solaris</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<%- include('header') %>
+
+    <main>
+        <h2>Character Catalogue</h2>
+        <p>Explore characters from both worlds.</p>
+
+        <% if (characters.length === 0) { %>
+            <p>No characters found.</p>
+        <% } else { %>
+
+            <div class="character-grid">
+                <% characters.forEach(character => { %>
+
+                    <article class="character-card">
+                        <span class="game-name">
+                            <%= character.game_name %>
+                        </span>
+
+                        <h3><%= character.name %></h3>
+
+                        <p>Element: <%= character.element %></p>
+                        <p>Weapon: <%= character.weapon_type %></p>
+                        <p>Rarity: <%= character.rarity %> ★</p>
+
+                        <% if (user) { %>
+    <form action="/characters/add" method="POST">
+        <input
+            type="hidden"
+            name="character_id"
+            value="<%= character.character_id %>"
+        >
+        <button type="submit">
+            Add to My Collection
+        </button>
+    </form>
+<% } else { %>
+    <a href="/auth/login">Login to add</a>
+<% } %>
+                    </article>
+
+                <% }) %>
+            </div>
+
+        <% } %>
+    </main>
+
+</body>
+</html>

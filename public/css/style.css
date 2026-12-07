@@ -1,0 +1,337 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg: #101116;
+    --surface: #191b24;
+    --surface-light: #20232e;
+    --border: rgba(255,255,255,0.09);
+    --text: #f2f0eb;
+    --muted: #9699a8;
+    --gold: #c7a66a;
+    --blue: #8c9ccb;
+    --radius: 14px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background:
+        radial-gradient(ellipse at 10% 0%, rgba(199,166,106,0.07), transparent 35%),
+        radial-gradient(ellipse at 90% 20%, rgba(140,156,203,0.07), transparent 35%),
+        var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.5px;
+}
+
+a {
+    color: inherit;
+}
+
+/* HEADER */
+
+header {
+    background: rgba(16,17,22,0.88);
+    border-bottom: 1px solid var(--border);
+    padding: 22px 7%;
+    position: relative;
+}
+
+.header-content {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.logo h1 {
+    font-size: 23px;
+    color: var(--gold);
+    letter-spacing: 1px;
+}
+
+.logo p {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 3px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin: 0;
+}
+
+nav a {
+    text-decoration: none;
+    color: #b7b8c2;
+    font-size: 13px;
+    font-weight: 600;
+    transition: color 0.25s;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+/* MAIN */
+
+main {
+    max-width: 1240px;
+    margin: 65px auto;
+    padding: 0 30px;
+}
+
+main h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    margin-bottom: 15px;
+}
+
+main h3 {
+    font-size: 21px;
+    margin: 40px 0 20px;
+    color: var(--gold);
+}
+
+main > p {
+    color: var(--muted);
+}
+
+/* GAME CARDS */
+
+.game-card {
+    background: linear-gradient(145deg, #20232e, #171920);
+    border: 1px solid var(--border);
+    padding: 28px;
+    margin: 18px 0;
+    border-radius: var(--radius);
+    transition: transform 0.25s, border-color 0.25s;
+}
+
+.game-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(199,166,106,0.4);
+}
+
+.game-card h4 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.game-card p {
+    color: var(--muted);
+}
+
+/* CHARACTER CATALOGUE */
+
+.character-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+    margin-top: 32px;
+}
+
+.character-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    overflow: hidden;
+    transition: transform 0.25s, border-color 0.25s;
+}
+
+.character-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(140,156,203,0.5);
+}
+
+.character-card h3 {
+    margin: 15px 0;
+    color: var(--text);
+    font-size: 20px;
+}
+
+.character-card p {
+    margin: 8px 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.game-name {
+    color: var(--blue);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+}
+
+.character-card button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface-light);
+    color: var(--muted);
+    cursor: not-allowed;
+}
+
+/* AUTHENTICATION */
+
+.auth-container {
+    width: 100%;
+    max-width: 440px;
+    margin: 50px auto;
+    padding: 38px;
+    background: linear-gradient(145deg, #20232e, #171920);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 25px 70px rgba(0,0,0,0.25);
+}
+
+.auth-container h2 {
+    font-size: 29px;
+    margin-bottom: 8px;
+}
+
+.auth-container > p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.auth-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.auth-container label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #d7d6d1;
+    margin-top: 8px;
+}
+
+.auth-container input {
+    width: 100%;
+    padding: 13px 15px;
+    background: #11131a;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font: inherit;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.auth-container input:focus {
+    border-color: var(--gold);
+}
+
+.auth-container button {
+    margin-top: 15px;
+    padding: 14px;
+    background: var(--gold);
+    border: none;
+    border-radius: 8px;
+    color: #171717;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.auth-container button:hover {
+    opacity: 0.88;
+    transform: translateY(-2px);
+}
+
+.auth-container > p:last-child {
+    margin: 22px 0 0;
+    text-align: center;
+    font-size: 13px;
+}
+
+.auth-container > p a {
+    color: var(--gold);
+    text-decoration: none;
+}
+
+.error-message {
+    padding: 12px;
+    background: rgba(220,70,70,0.1);
+    border: 1px solid rgba(220,70,70,0.3);
+    border-radius: 8px;
+    color: #ff9999 !important;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    header {
+        padding: 20px;
+    }
+
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    main {
+        margin: 38px auto;
+        padding: 0 18px;
+    }
+
+    .auth-container {
+        padding: 25px;
+        margin: 30px auto;
+    }
+
+    .character-grid {
+        grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+        gap: 12px;
+    }
+}
+.logout-form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.logout-form button {
+    background: transparent;
+    border: 1px solid #C7A66A;
+    color: #C7A66A;
+    padding: 9px 18px;
+    border-radius: 8px;
+    font: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.logout-form button:hover {
+    background: #C7A66A;
+    color: #101116;
+}

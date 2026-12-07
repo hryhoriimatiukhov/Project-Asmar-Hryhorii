@@ -1,0 +1,32 @@
+<header>
+    <div class="header-content">
+
+        <div class="logo">
+            <h1>Teyvat & Solaris</h1>
+            <p>Your ultimate game companion</p>
+        </div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/characters">Characters</a>
+
+            <% if (typeof user !== 'undefined' && user) { %>
+                <a href="/characters/my-collection">My Collection</a>
+
+                <span class="user-greeting">
+                    Welcome, <%= user.username %>
+                </span>
+
+                <form action="/auth/logout" method="POST" class="logout-form">
+                    <button type="submit">Logout</button>
+                </form>
+
+            <% } else { %>
+                <a href="/auth/register">Register</a>
+                <a href="/auth/login">Login</a>
+            <% } %>
+        </nav>
+
+    </div>
+</header>
+
