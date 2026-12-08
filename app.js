@@ -42,7 +42,7 @@ app.use('/characters', characterRoutes);
 app.get('/', async (req, res) => {
     try {
         const connection = await getConnection();
-        const games = await connection.query('SELECT * FROM Games');
+        const games = connection.prepare('SELECT * FROM Games').all();
 
         res.render('home', { games });
     } catch (error) {

@@ -1,20 +1,18 @@
-const odbc = require('odbc');
-const path = require('path');
+const { DatabaseSync } = require('node:sqlite');
+const { existsSync } = require('node:fs');
+const path = require('node:path');
 
-const databasePath = path.resolve(
-    __dirname,
-    '../database/Database5.accdb'
-);
-
-const connectionString =
-    `Driver={Microsoft Access Driver (*.mdb, *.accdb)};DBQ=${databasePath};`;
-
+const databasePath = path.join(__dirname, '..', 'database', 'teyvat-solaris.db');
 let connection;
 
-async function getConnection() {
+function getConnection() {
     if (!connection) {
-        connection = await odbc.connect(connectionString);
-        console.log('Connected to Microsoft Access');
+        if (!existsSync(databasePath)) {
+            throw new Error('SQLite database file not found.');
+        }
+
+        connection = new DatabaseSync(databasePath);
+        connection.exec('PRAGMA foreign_keys = ON');
     }
 
     return connection;
