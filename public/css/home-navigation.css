@@ -1,0 +1,54 @@
+/* Home only: dress the shared EJS header in the cinematic style.
+   Do not replace header.ejs: it owns login, roles and logout. */
+.home-navigation {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 100;
+    background: rgba(9,13,23,.82);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.home-navigation header { background: transparent; padding: 21px 6%; }
+.home-navigation .header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px 30px;
+    max-width: 1800px;
+    margin: 0 auto;
+}
+.home-navigation .logo { flex-shrink: 0; }
+.home-navigation .logo h1 {
+    font: 700 19px/1.35 'Cinzel', Georgia, serif;
+    letter-spacing: 2px;
+    color: var(--text);
+}
+.home-navigation .logo p { display: none; }
+.home-navigation nav {
+    display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: flex-end; gap: 12px 24px;
+}
+.home-navigation nav a, .home-navigation .user-greeting {
+    color: var(--muted); font-size: 14px;
+}
+.home-navigation nav a:hover, .home-navigation nav a[href="/"] { color: var(--gold); }
+.home-navigation nav button {
+    border: 1px solid #dfc39366; background: transparent;
+    color: var(--gold); padding: 8px 14px; cursor: pointer;
+    border-radius: 6px;
+}
+.home-navigation nav button:hover { background: #dfc393; color: #090d17; }
+.home-footer-links { margin: 8px 0; }
+.home-footer-links a:hover { color: var(--gold); }
+@media (max-width: 900px) {
+    .home-navigation .header-content { flex-direction: column; }
+    .home-navigation nav { justify-content: center; gap: 10px 18px; }
+    .home-navigation header { padding: 14px 5%; }
+    .cinematic-home .hero { padding-top: 195px; }
+}
+@media (max-width: 600px) {
+    .home-navigation .logo h1 { font-size: 15px; }
+    .home-navigation nav a, .home-navigation .user-greeting { font-size: 12px; }
+    .home-navigation nav { gap: 9px 14px; }
+    .home-navigation { max-height: 45vh; overflow-y: auto; }
+}
