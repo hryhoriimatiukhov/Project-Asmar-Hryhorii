@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teyvat &amp; Solaris</title>
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="#home" class="logo">TEYVAT <span>&amp;</span> SOLARIS</a>
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="#home" class="active">Home</a>
+            <a href="#worlds">Explore</a>
+            <a href="#discord">Community</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+    <main>
+        <section class="hero" id="home" aria-labelledby="hero-title">
+            <div class="video-background" aria-hidden="true">
+                <video class="video-genshin" muted loop playsinline preload="none">
+                    <source src="videos/genshin-bg.mp4" type="video/mp4">
+                </video>
+                <video class="video-wuthering" muted loop playsinline preload="none">
+                    <source src="videos/wuthering-bg.mp4" type="video/mp4">
+                </video>
+                <div class="video-overlay"></div>
+            </div>
+            <button class="motion-toggle" type="button" hidden>Pause animation</button>
+            <div class="particles" aria-hidden="true"></div>
+            <div class="hero-content">
+                <p class="eyebrow">YOUR PERSONAL GAME COMPANION</p>
+                <h1 id="hero-title">Teyvat <span>&amp;</span> Solaris</h1>
+                <p class="subtitle">Two worlds. One adventure.</p>
+                <p class="hero-description">Discover characters, create your collections, explore builds and track your journey across two extraordinary worlds.</p>
+                <a href="#worlds" class="explore-button">Begin Your Journey &#8595;</a>
+            </div>
+        </section>
+
+        <section class="worlds" id="worlds" aria-label="Explore the two worlds">
+            <article class="world genshin" aria-labelledby="genshin-title">
+                <div class="world-energy" aria-hidden="true"></div>
+                <div class="world-stars" aria-hidden="true"></div>
+                <div class="world-art">
+                    <div class="character-halo" aria-hidden="true"></div>
+                    <div class="art-ring" aria-hidden="true"></div>
+                    <img src="images/characters/Aether.webp" class="portrait portrait-aether" alt="Aether" width="2004" height="1320">
+                    <img src="images/characters/Lumine.webp" class="portrait portrait-lumine" alt="Lumine" width="1500" height="919">
+                </div>
+                <div class="world-shade" aria-hidden="true"></div>
+                <div class="world-index" aria-hidden="true">01</div>
+                <div class="world-content">
+                    <p class="eyebrow">01 / EXPLORE TEYVAT</p>
+                    <h2 id="genshin-title">Genshin Impact</h2>
+                    <p class="character-names">Lumine &amp; Aether</p>
+                    <p class="world-description">Embark on a journey through elemental powers, ancient mysteries and unforgettable adventures.</p>
+                    <!-- Replace with the real catalogue link after backend integration. -->
+                    <button class="world-button" type="button" disabled>Discover Teyvat &#8594;</button>
+                </div>
+            </article>
+            <article class="world wuthering" aria-labelledby="wuwa-title">
+                <div class="world-energy" aria-hidden="true"></div>
+                <div class="world-stars" aria-hidden="true"></div>
+                <div class="world-art">
+                    <div class="character-halo" aria-hidden="true"></div>
+                    <div class="art-ring" aria-hidden="true"></div>
+                    <img src="images/characters/Rover male.webp" class="portrait portrait-rover-male" alt="Male Rover" width="696" height="960">
+                    <img src="images/characters/Rover female.png" class="portrait portrait-rover-female" alt="Female Rover" width="2018" height="1864">
+                </div>
+                <div class="world-shade" aria-hidden="true"></div>
+                <div class="world-index" aria-hidden="true">02</div>
+                <div class="world-content">
+                    <p class="eyebrow">02 / EXPLORE SOLARIS-3</p>
+                    <h2 id="wuwa-title">Wuthering Waves</h2>
+                    <p class="character-names">Male &amp; Female Rover</p>
+                    <p class="world-description">Awaken your resonance and discover a world of forgotten civilizations and mysterious powers.</p>
+                    <!-- Replace with the real catalogue link after backend integration. -->
+                    <button class="world-button" type="button" disabled>Discover Solaris &#8594;</button>
+                </div>
+            </article>
+        </section>
+
+        <section class="discord-section" id="discord" aria-labelledby="discord-title">
+            <div class="discord-ambient" aria-hidden="true"></div>
+            <div class="discord-orbit orbit-one" aria-hidden="true"></div>
+            <div class="discord-orbit orbit-two" aria-hidden="true"></div>
+            <div class="discord-orbit orbit-three" aria-hidden="true"></div>
+            <div class="discord-content">
+                <p class="eyebrow">TWO WORLDS. ONE COMMUNITY.</p>
+                <div class="discord-logo" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M20.317 4.369A19.791 19.791 0 0 0 15.885 3c-.191.328-.403.77-.554 1.116a18.27 18.27 0 0 0-5.662 0A12.64 12.64 0 0 0 9.115 3a19.736 19.736 0 0 0-4.433 1.369C1.879 8.583 1.12 12.692 1.5 16.744a19.9 19.9 0 0 0 5.438 2.756c.44-.604.832-1.243 1.168-1.912-.641-.24-1.254-.534-1.836-.876.154-.113.305-.23.451-.351 3.536 1.66 7.374 1.66 10.868 0 .147.121.298.238.452.351-.583.342-1.197.637-1.839.877.336.668.728 1.307 1.168 1.911a19.84 19.84 0 0 0 5.44-2.756c.445-4.697-.759-8.769-3.005-12.375ZM8.02 14.121c-1.06 0-1.932-.98-1.932-2.184 0-1.204.855-2.184 1.932-2.184 1.086 0 1.949.989 1.931 2.184 0 1.204-.854 2.184-1.931 2.184Zm7.96 0c-1.06 0-1.932-.98-1.932-2.184 0-1.204.855-2.184 1.932-2.184 1.086 0 1.949.989 1.931 2.184 0 1.204-.845 2.184-1.931 2.184Z"/>
+                    </svg>
+                </div>
+                <h2 id="discord-title">Your next adventure<br><span>starts here.</span></h2>
+                <p class="discord-description">Beyond the games lies a community. Connect with fellow Travelers and Rovers, share your favourite builds, discover new updates and become part of the Teyvat &amp; Solaris family.</p>
+                <!-- Replace with your actual Discord invitation link. -->
+                <button class="discord-button" type="button" disabled>Join our Discord &#8599;</button>
+                <div class="discord-topics">
+                    <span>Game Discussions</span><span>Character Builds</span><span>News &amp; Events</span><span>Community</span>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer id="about">
+        <p>Teyvat &amp; Solaris — Game Companion</p>
+        <p>University Team Project &copy; 2026</p>
+        <p>Unofficial fan-made website.</p>
+        <p>Female Rover image cutout credit: Kabasaran.</p>
+    </footer>
+    <script src="js/animations.js"></script>
+</body>
+</html>
