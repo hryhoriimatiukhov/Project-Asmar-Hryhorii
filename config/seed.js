@@ -1,56 +1,33 @@
 const { getConnection } = require('./database');
 
-function escapeSql(value) {
-    return value.replace(/'/g, "''");
+function seedGames(db) {
+    const games = [
+        ['Genshin Impact', 'An open-world action RPG developed by HoYoverse.'],
+        ['Wuthering Waves', 'An open-world action RPG developed by Kuro Games.']
+    ];
+
+    const insert = db.prepare(`
+        INSERT INTO Games (game_name, description)
+        VALUES (?, ?)
+        ON CONFLICT (game_name) DO NOTHING
+    `);
+
+    let added = 0;
+    for (const [name, description] of games) {
+        added += insert.run(name, description).changes;
+    }
+    return added;
 }
 
-async function seedDatabase() {
-    let connection;
-
+if (require.main === module) {
+    const db = getConnection();
     try {
-        connection = await getConnection();
-
-        const games = [
-            {
-                name: 'Genshin Impact',
-                description: 'An open-world action RPG developed by HoYoverse.'
-            },
-            {
-                name: 'Wuthering Waves',
-                description: 'An open-world action RPG developed by Kuro Games.'
-            }
-        ];
-
-        for (const game of games) {
-            const name = escapeSql(game.name);
-            const description = escapeSql(game.description);
-
-            const existing = await connection.query(
-                `SELECT game_id FROM Games WHERE game_name = '${name}'`
-            );
-
-            if (existing.length === 0) {
-                await connection.query(
-                    `INSERT INTO Games (game_name, description)
-                     VALUES ('${name}', '${description}')`
-                );
-
-                console.log(`Added: ${game.name}`);
-            } else {
-                console.log(`Already exists: ${game.name}`);
-            }
-        }
-
-        console.log('Database seeding completed!');
-
-    } catch (error) {
-        console.error('Seeding failed:', error);
+        console.log('Games added:', seedGames(db));
+        const { total } = db.prepare('SELECT COUNT(*) AS total FROM Games').get();
+        console.log('Games in database:', total);
     } finally {
-        if (connection) {
-            await connection.close();
-        }
+        db.close();
     }
 }
 
-seedDatabase();
-
+module.exports = { seedGames };

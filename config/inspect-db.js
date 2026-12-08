@@ -1,51 +1,26 @@
-const odbc = require('odbc');
-const path = require('path');
+const { getConnection } = require('./database');
 
-async function inspectDatabase() {
-    let connection;
+const db = getConnection();
+const tables = ['Users', 'Games', 'Characters', 'Collections'];
 
-    try {
-        const databasePath = path.resolve(
-            __dirname,
-            '../database/Database5.accdb'
-        );
+try {
+    for (const table of tables) {
+        const columns = db.prepare(`
+            SELECT name, type, pk
+            FROM pragma_table_info(?)
+            ORDER BY cid
+        `).all(table);
 
-        const connectionString =
-            `Driver={Microsoft Access Driver (*.mdb, *.accdb)};DBQ=${databasePath};`;
+        const { total } = db.prepare(
+            'SELECT COUNT(*) AS total FROM ' + table
+        ).get();
 
-        connection = await odbc.connect(connectionString);
-
-        console.log('\n=== DATABASE INSPECTION ===');
-
-        const tables = ['Users', 'Games', 'Characters', 'Collections'];
-
-        for (const table of tables) {
-            console.log(`\n--- ${table} ---`);
-
-            const columns = await connection.columns(null, null, table, null);
-
-            for (const column of columns) {
-                console.log(
-                    `${column.COLUMN_NAME} | ${column.TYPE_NAME} | Nullable: ${column.NULLABLE}`
-                );
-            }
-
-            const records = await connection.query(
-                `SELECT COUNT(*) AS total FROM [${table}]`
-            );
-
-            console.log('Total records:', records[0].total);
-        }
-
-        console.log('\n=== INSPECTION COMPLETED ===');
-
-    } catch (error) {
-        console.error('Inspection error:', error);
-    } finally {
-        if (connection) {
-            await connection.close();
+        console.log(`\n${table}: ${total} rows`);
+        for (const column of columns) {
+            const key = column.pk ? ' (primary key)' : '';
+            console.log(`  ${column.name}: ${column.type}${key}`);
         }
     }
+} finally {
+    db.close();
 }
-
-inspectDatabase();

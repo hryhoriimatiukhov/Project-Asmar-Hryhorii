@@ -1,32 +1,26 @@
-const odbc = require('odbc');
-const path = require('path');
+const { getConnection } = require('./database');
 
-async function testConnection() {
-    try {
-        const databasePath = path.resolve(
-            __dirname,
-            '../database/Database5.accdb'
-        );
+const db = getConnection();
 
-        const connectionString =
-            `Driver={Microsoft Access Driver (*.mdb, *.accdb)};DBQ=${databasePath};`;
-
-        const connection = await odbc.connect(connectionString);
-
-        console.log('Successfully connected to Microsoft Access!');
-
-        const result = await connection.query(
-            'SELECT TOP 5 * FROM Users'
-        );
-
-        console.log('Users table query successful!');
-        console.log(result);
-
-        await connection.close();
-    } catch (error) {
-        console.error('Database connection failed:');
-        console.error(error);
+try {
+    const { foreign_keys } = db.prepare('PRAGMA foreign_keys').get();
+    if (foreign_keys !== 1) {
+        throw new Error('Foreign key enforcement is disabled.');
     }
-}
 
-testConnection();
+    const { integrity_check } = db.prepare('PRAGMA integrity_check').get();
+    if (integrity_check !== 'ok') {
+        throw new Error('Database integrity check failed.');
+    }
+
+    const violations = db.prepare('PRAGMA foreign_key_check').all();
+    if (violations.length > 0) {
+        throw new Error('Foreign key violations found.');
+    }
+
+    console.log('SQLite connection OK');
+    console.log('Database integrity OK');
+    console.log('Foreign keys OK');
+} finally {
+    db.close();
+}

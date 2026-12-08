@@ -1,14 +1,14 @@
 const express = require('express');
-const router = express.Router();
 const { getConnection } = require('../config/database');
-console.log('CHARACTER ROUTES LOADED');
+
+const router = express.Router();
 
 // General character catalogue
-router.get('/', async (req, res) => {
+router.get('/', (req, res) => {
     try {
-        const connection = await getConnection();
+        const db = getConnection();
 
-        const characters = await connection.query(`
+        const characters = db.prepare(`
             SELECT
                 Characters.character_id,
                 Characters.name,
@@ -16,30 +16,28 @@ router.get('/', async (req, res) => {
                 Characters.rarity,
                 Characters.weapon_type,
                 Games.game_name
-            FROM Games
-            INNER JOIN Characters
-            ON Games.game_id = Characters.game_id
+            FROM Characters
+            INNER JOIN Games ON Games.game_id = Characters.game_id
             ORDER BY Games.game_name, Characters.name
-        `);
+        `).all();
 
         res.render('characters', { characters });
-
     } catch (error) {
         console.error('Characters page error:', error);
-        res.status(500).send('Unable to load characters');
+        res.status(500).send('Unable to load characters.');
     }
 });
 
 // User's personal collection
-router.get('/my-collection', async (req, res) => {
+router.get('/my-collection', (req, res) => {
     if (!req.session.user) {
         return res.redirect('/auth/login');
     }
 
     try {
-        const connection = await getConnection();
+        const db = getConnection();
 
-        const collection = await connection.query(`
+        const collection = db.prepare(`
             SELECT
                 Collections.collection_id,
                 Collections.level,
@@ -50,75 +48,63 @@ router.get('/my-collection', async (req, res) => {
                 Characters.rarity,
                 Characters.weapon_type,
                 Games.game_name
-            FROM (Collections
+            FROM Collections
             INNER JOIN Characters
-                ON Collections.character_id = Characters.character_id)
+                ON Characters.character_id = Collections.character_id
             INNER JOIN Games
-                ON Characters.game_id = Games.game_id
-            WHERE Collections.user_id = ${Number(req.session.user.id)}
+                ON Games.game_id = Characters.game_id
+            WHERE Collections.user_id = ?
             ORDER BY Games.game_name, Characters.name
-        `);
+        `).all(req.session.user.id);
 
         res.render('my-collection', { collection });
-
     } catch (error) {
         console.error('My collection page error:', error);
-        res.status(500).send('Unable to load your collection');
+        res.status(500).send('Unable to load your collection.');
     }
 });
 
-// Add character to user's collection
-router.post('/add', async (req, res) => {
+// Add a character to the signed-in user's collection
+router.post('/add', (req, res) => {
     if (!req.session.user) {
         return res.redirect('/auth/login');
     }
 
+    const value = req.body?.character_id;
+    const characterId = Number(value);
+
+    if (
+        (typeof value !== 'string' && typeof value !== 'number') ||
+        !Number.isSafeInteger(characterId) ||
+        characterId <= 0
+    ) {
+        return res.status(400).send('Invalid character ID.');
+    }
+
     try {
-        const characterId = Number(req.body.character_id);
-        const userId = Number(req.session.user.id);
+        const db = getConnection();
 
-        if (!Number.isInteger(characterId) || characterId <= 0) {
-            return res.status(400).send('Invalid character ID');
-        }
-
-        const connection = await getConnection();
-
-        // Check if character exists in the catalogue
-        const character = await connection.query(`
+        const character = db.prepare(`
             SELECT character_id
             FROM Characters
-            WHERE character_id = ${characterId}
-        `);
+            WHERE character_id = ?
+        `).get(characterId);
 
-        if (character.length === 0) {
-            return res.status(404).send('Character not found');
+        if (!character) {
+            return res.status(404).send('Character not found.');
         }
 
-        // Prevent duplicate characters in the user's collection
-        const existing = await connection.query(`
-            SELECT collection_id
-            FROM Collections
-            WHERE user_id = ${userId}
-            AND character_id = ${characterId}
-        `);
+        db.prepare(`
+            INSERT INTO Collections (user_id, character_id, level, status)
+            VALUES (?, ?, 1, 'Not Started')
+            ON CONFLICT (user_id, character_id) DO NOTHING
+        `).run(req.session.user.id, characterId);
 
-        if (existing.length === 0) {
-            await connection.query(`
-                INSERT INTO Collections
-                    (user_id, character_id, level, status)
-                VALUES
-                    (${userId}, ${characterId}, 1, 'Not Started')
-            `);
-        }
-
-        res.redirect('/characters/my-collection');
-
+        res.redirect(303, '/characters/my-collection');
     } catch (error) {
         console.error('Add to collection error:', error);
-        res.status(500).send('Unable to add character to collection');
+        res.status(500).send('Unable to add character to your collection.');
     }
 });
 
 module.exports = router;
-
-

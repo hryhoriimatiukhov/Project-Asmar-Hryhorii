@@ -1,127 +1,49 @@
 const { getConnection } = require('./database');
 
-function escapeSql(value) {
-    return String(value).replace(/'/g, "''");
+function seedCharacters(db) {
+    const characters = [
+        ['Genshin Impact', 'Amber', 'Pyro', 4, 'Bow'],
+        ['Genshin Impact', 'Kaeya', 'Cryo', 4, 'Sword'],
+        ['Genshin Impact', 'Lisa', 'Electro', 4, 'Catalyst'],
+        ['Genshin Impact', 'Traveler', 'Anemo', 5, 'Sword'],
+        ['Wuthering Waves', 'Rover', 'Spectro', 5, 'Sword'],
+        ['Wuthering Waves', 'Yangyang', 'Aero', 4, 'Sword'],
+        ['Wuthering Waves', 'Chixia', 'Fusion', 4, 'Pistols'],
+        ['Wuthering Waves', 'Baizhi', 'Glacio', 4, 'Rectifier']
+    ];
+
+    const findGame = db.prepare('SELECT game_id FROM Games WHERE game_name = ?');
+    const insert = db.prepare(`
+        INSERT INTO Characters (game_id, name, element, rarity, weapon_type)
+        VALUES (?, ?, ?, ?, ?)
+        ON CONFLICT (game_id, name) DO NOTHING
+    `);
+
+    let added = 0;
+    for (const [gameName, name, element, rarity, weapon] of characters) {
+        const game = findGame.get(gameName);
+        if (!game) {
+            throw new Error('Game missing: ' + gameName + '. Run config/seed.js first.');
+        }
+
+        added += insert.run(game.game_id, name, element, rarity, weapon).changes;
+    }
+    return added;
 }
 
-async function seedCharacters() {
-    let connection;
-
+if (require.main === module) {
+    const db = getConnection();
     try {
-        connection = await getConnection();
+        db.exec('BEGIN IMMEDIATE');
+        const added = seedCharacters(db);
+        db.exec('COMMIT');
 
-        const characters = [
-            // Genshin Impact
-            {
-                game: 'Genshin Impact',
-                name: 'Amber',
-                element: 'Pyro',
-                rarity: 4,
-                weapon: 'Bow'
-            },
-            {
-                game: 'Genshin Impact',
-                name: 'Kaeya',
-                element: 'Cryo',
-                rarity: 4,
-                weapon: 'Sword'
-            },
-            {
-                game: 'Genshin Impact',
-                name: 'Lisa',
-                element: 'Electro',
-                rarity: 4,
-                weapon: 'Catalyst'
-            },
-            {
-                game: 'Genshin Impact',
-                name: 'Traveler',
-                element: 'Anemo',
-                rarity: 5,
-                weapon: 'Sword'
-            },
-
-            // Wuthering Waves
-            {
-                game: 'Wuthering Waves',
-                name: 'Rover',
-                element: 'Spectro',
-                rarity: 5,
-                weapon: 'Sword'
-            },
-            {
-                game: 'Wuthering Waves',
-                name: 'Yangyang',
-                element: 'Aero',
-                rarity: 4,
-                weapon: 'Sword'
-            },
-            {
-                game: 'Wuthering Waves',
-                name: 'Chixia',
-                element: 'Fusion',
-                rarity: 4,
-                weapon: 'Pistols'
-            },
-            {
-                game: 'Wuthering Waves',
-                name: 'Baizhi',
-                element: 'Glacio',
-                rarity: 4,
-                weapon: 'Rectifier'
-            }
-        ];
-
-        for (const character of characters) {
-            const gameName = escapeSql(character.game);
-            const characterName = escapeSql(character.name);
-
-            const games = await connection.query(
-                `SELECT game_id FROM Games WHERE game_name = '${gameName}'`
-            );
-
-            if (games.length === 0) {
-                console.log(`Game not found: ${character.game}`);
-                continue;
-            }
-
-            const gameId = games[0].game_id;
-
-            const existing = await connection.query(
-                `SELECT character_id FROM Characters
-                 WHERE game_id = ${gameId}
-                 AND name = '${characterName}'`
-            );
-
-            if (existing.length > 0) {
-                console.log(`Already exists: ${character.name}`);
-                continue;
-            }
-
-            await connection.query(
-                `INSERT INTO Characters
-                (game_id, name, element, rarity, weapon_type)
-                VALUES (
-                    ${gameId},
-                    '${characterName}',
-                    '${escapeSql(character.element)}',
-                    ${character.rarity},
-                    '${escapeSql(character.weapon)}'
-                )`
-            );
-
-            console.log(`Added: ${character.name} (${character.game})`);
-        }
-
-        console.log('\nCharacter seeding completed!');
-
-    } catch (error) {
-        console.error('Character seeding failed:', error);
+        const { total } = db.prepare('SELECT COUNT(*) AS total FROM Characters').get();
+        console.log('Characters added:', added);
+        console.log('Characters in database:', total);
     } finally {
-        if (connection) {
-            await connection.close();
-        }
+        db.close();
     }
 }
 
-seedCharacters();
+module.exports = { seedCharacters };
