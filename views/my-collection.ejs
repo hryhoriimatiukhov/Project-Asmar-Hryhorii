@@ -16,6 +16,14 @@
             <p>Your personal collection of characters from both worlds.</p>
         </section>
 
+        <% if (typeof error !== 'undefined' && error) { %>
+            <p class="error-message feedback-banner"><%= error %></p>
+        <% } %>
+
+        <% if (typeof success !== 'undefined' && success) { %>
+            <p class="success-message feedback-banner"><%= success %></p>
+        <% } %>
+
         <% if (collection.length === 0) { %>
             <div class="empty-state">
                 <h2>Your collection is empty</h2>
@@ -35,6 +43,53 @@
                             <p>Level: <%= character.level %></p>
                             <p>Status: <%= character.status %></p>
                         </div>
+
+                        <form
+                            action="/characters/my-collection/<%= character.collection_id %>/update"
+                            method="POST"
+                            class="collection-edit-form"
+                        >
+                            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+                            <label for="level-<%= character.collection_id %>">Level (1–90)</label>
+                            <input
+                                type="number"
+                                id="level-<%= character.collection_id %>"
+                                name="level"
+                                min="1"
+                                max="90"
+                                step="1"
+                                value="<%= character.level %>"
+                                required
+                            >
+
+                            <label for="status-<%= character.collection_id %>">Status</label>
+                            <select
+                                id="status-<%= character.collection_id %>"
+                                name="status"
+                                required
+                            >
+                                <% allowedStatuses.forEach(statusOption => { %>
+                                    <option
+                                        value="<%= statusOption %>"
+                                        <%= character.status === statusOption ? 'selected' : '' %>
+                                    >
+                                        <%= statusOption %>
+                                    </option>
+                                <% }) %>
+                            </select>
+
+                            <button type="submit" class="btn-save">Save Changes</button>
+                        </form>
+
+                        <form
+                            action="/characters/my-collection/<%= character.collection_id %>/delete"
+                            method="POST"
+                            class="collection-delete-form"
+                        >
+                            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                            <button type="submit" class="btn-delete">Remove</button>
+                        </form>
                     </article>
                 <% }) %>
             </div>

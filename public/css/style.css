@@ -140,7 +140,8 @@ main > p {
 
 /* CHARACTER CATALOGUE */
 
-.character-grid {
+.character-grid,
+.characters-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
     gap: 22px;
@@ -153,6 +154,8 @@ main > p {
     border-radius: var(--radius);
     padding: 22px;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
     transition: transform 0.25s, border-color 0.25s;
 }
 
@@ -161,7 +164,8 @@ main > p {
     border-color: rgba(140,156,203,0.5);
 }
 
-.character-card h3 {
+.character-card h3,
+.character-info h2 {
     margin: 15px 0;
     color: var(--text);
     font-size: 20px;
@@ -185,11 +189,156 @@ main > p {
     margin-top: 20px;
     width: 100%;
     padding: 12px;
-    border: 1px solid var(--border);
+    border: 1px solid rgba(199,166,106,0.45);
     border-radius: 8px;
+    background: var(--surface-light);
+    color: var(--gold);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.character-card button:hover {
+    background: var(--gold);
+    color: #101116;
+    border-color: var(--gold);
+}
+
+.character-card button:disabled {
+    border-color: var(--border);
     background: var(--surface-light);
     color: var(--muted);
     cursor: not-allowed;
+}
+
+.card-login-link {
+    display: inline-block;
+    margin-top: 16px;
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.card-login-link:hover {
+    text-decoration: underline;
+}
+
+/* MY COLLECTION */
+
+.page-heading h1 {
+    font-size: clamp(28px, 4vw, 42px);
+    margin-bottom: 10px;
+}
+
+.page-heading p {
+    color: var(--muted);
+}
+
+.empty-state {
+    margin-top: 32px;
+    padding: 36px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-align: center;
+}
+
+.empty-state p {
+    color: var(--muted);
+    margin: 12px 0 24px;
+}
+
+.button {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 8px;
+    background: var(--gold);
+    color: #101116;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+
+.button:hover {
+    opacity: 0.9;
+}
+
+.collection-edit-form {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.collection-edit-form label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #d7d6d1;
+    margin-top: 4px;
+}
+
+.collection-edit-form input,
+.collection-edit-form select {
+    width: 100%;
+    padding: 10px 12px;
+    background: #11131a;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.collection-edit-form input:focus,
+.collection-edit-form select:focus {
+    border-color: var(--gold);
+}
+
+.collection-edit-form .btn-save {
+    margin-top: 10px;
+    background: var(--gold);
+    color: #101116;
+    border-color: var(--gold);
+}
+
+.collection-edit-form .btn-save:hover {
+    opacity: 0.9;
+}
+
+.collection-delete-form {
+    margin-top: 10px;
+}
+
+.collection-delete-form .btn-delete {
+    margin-top: 0;
+    background: transparent;
+    border: 1px solid rgba(220,70,70,0.45);
+    color: #ff9999;
+}
+
+.collection-delete-form .btn-delete:hover {
+    background: rgba(220,70,70,0.2);
+    border-color: rgba(220,70,70,0.8);
+    color: #ffd6d6;
+}
+
+.feedback-banner {
+    margin-top: 20px;
+}
+
+.success-message {
+    padding: 12px;
+    background: rgba(70,190,120,0.12);
+    border: 1px solid rgba(70,190,120,0.35);
+    border-radius: 8px;
+    color: #9ff0be;
+    font-size: 13px;
 }
 
 /* AUTHENTICATION */
@@ -310,7 +459,8 @@ main > p {
         margin: 30px auto;
     }
 
-    .character-grid {
+    .character-grid,
+    .characters-grid {
         grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
         gap: 12px;
     }

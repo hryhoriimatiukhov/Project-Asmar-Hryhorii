@@ -3,6 +3,7 @@ const session = require('express-session');
 const express = require('express');
 const path = require('path');
 const { getConnection } = require('./config/database');
+const { csrfProtection } = require('./middleware/csrf');
 
 const authRoutes = require('./routes/authRoutes');
 const characterRoutes = require('./routes/characterRoutes');
@@ -25,9 +26,12 @@ app.use(session({
     saveUninitialized: false,
     cookie: {
         httpOnly: true,
+        sameSite: 'lax',
         maxAge: 1000 * 60 * 60 * 24
     }
 }));
+
+app.use(csrfProtection);
 
 app.use((req, res, next) => {
     res.locals.user = req.session.user || null;

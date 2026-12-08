@@ -1,6 +1,7 @@
 const express = require('express');
 const bcrypt = require('bcryptjs');
 const { getConnection } = require('../config/database');
+const { generateCsrfToken } = require('../middleware/csrf');
 
 const router = express.Router();
 
@@ -108,6 +109,7 @@ router.post('/login', async (req, res) => {
                 email: user.email,
                 role: user.role
             };
+            req.session.csrfToken = generateCsrfToken();
 
             req.session.save((saveError) => {
                 if (saveError) {

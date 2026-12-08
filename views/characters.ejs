@@ -33,19 +33,20 @@
                         <p>Rarity: <%= character.rarity %> ★</p>
 
                         <% if (user) { %>
-    <form action="/characters/add" method="POST">
-        <input
-            type="hidden"
-            name="character_id"
-            value="<%= character.character_id %>"
-        >
-        <button type="submit">
-            Add to My Collection
-        </button>
-    </form>
-<% } else { %>
-    <a href="/auth/login">Login to add</a>
-<% } %>
+                            <form action="/characters/add" method="POST">
+                                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                <input
+                                    type="hidden"
+                                    name="character_id"
+                                    value="<%= character.character_id %>"
+                                >
+                                <button type="submit">
+                                    Add to My Collection
+                                </button>
+                            </form>
+                        <% } else { %>
+                            <a href="/auth/login" class="card-login-link">Login to add</a>
+                        <% } %>
                     </article>
 
                 <% }) %>
