@@ -406,3 +406,28 @@ The project is not affiliated with HoYoverse or Kuro Games.
 © 2026 Teyvat & Solaris – Academic Project.
 
 Developed by Asmar Abdalova and Hryhorii Matiukhov.
+## Automatic Administrator Setup
+
+The application supports automatic administrator account creation during database initialization.
+
+Configure the following environment variables in the local `.env` file:
+
+```env
+ADMIN_EMAIL=admin@teyvatsolaris.com
+ADMIN_PASSWORD=your_admin_password_here
+```
+
+The administrator password must contain at least 12 characters.
+
+Run:
+
+```bash
+npm run db:init
+npm start
+```
+
+The administrator account will be created automatically if it does not already exist. Existing administrator accounts and passwords remain unchanged.
+
+Administrator credentials must not be committed to GitHub. Regular users cannot obtain administrator privileges through public registration.
+
+Each local installation uses its own SQLite database.
