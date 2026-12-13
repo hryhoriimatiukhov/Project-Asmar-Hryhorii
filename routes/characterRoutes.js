@@ -5,6 +5,101 @@ const { requireAuth } = require('../middleware/auth');
 const router = express.Router();
 
 const ALLOWED_STATUSES = ['Not Started', 'In Progress', 'Built', 'Maxed'];
+const ALLOWED_RARITIES = new Set([4, 5]);
+
+function normalizeQueryString(value) {
+    return typeof value === 'string' ? value.trim() : '';
+}
+
+function getFilterOptions(db) {
+    const games = db.prepare(`
+        SELECT game_name
+        FROM Games
+        ORDER BY game_id
+    `).all().map((row) => row.game_name);
+
+    const elements = db.prepare(`
+        SELECT DISTINCT element
+        FROM Characters
+        ORDER BY element
+    `).all().map((row) => row.element);
+
+    return { games, elements };
+}
+
+function parseCharacterFilters(query, validGames, validElements) {
+    const rawGame = normalizeQueryString(query?.game);
+    const matchedGame = validGames.find(
+        (gameName) => gameName.toLowerCase() === rawGame.toLowerCase()
+    ) || '';
+
+    const rawElement = normalizeQueryString(query?.element);
+    const matchedElement = validElements.find(
+        (elementName) => elementName.toLowerCase() === rawElement.toLowerCase()
+    ) || '';
+
+    const rawRarity = normalizeQueryString(query?.rarity);
+    let parsedRarity = null;
+    if (/^\d+$/.test(rawRarity)) {
+        const numericRarity = Number(rawRarity);
+        if (ALLOWED_RARITIES.has(numericRarity)) {
+            parsedRarity = numericRarity;
+        }
+    }
+
+    const search = normalizeQueryString(query?.search).slice(0, 100);
+
+    return {
+        game: matchedGame,
+        element: matchedElement,
+        rarity: parsedRarity,
+        search
+    };
+}
+
+function getFilteredCharacters(db, filters) {
+    const conditions = [];
+    const params = [];
+
+    if (filters.game) {
+        conditions.push('Games.game_name = ?');
+        params.push(filters.game);
+    }
+
+    if (filters.element) {
+        conditions.push('Characters.element = ?');
+        params.push(filters.element);
+    }
+
+    if (filters.rarity !== null) {
+        conditions.push('Characters.rarity = ?');
+        params.push(filters.rarity);
+    }
+
+    if (filters.search) {
+        const escapedSearch = filters.search.replace(/[\\%_]/g, '\\$&');
+        conditions.push("LOWER(Characters.name) LIKE LOWER(?) ESCAPE '\\'");
+        params.push(`%${escapedSearch}%`);
+    }
+
+    const whereClause = conditions.length > 0
+        ? `WHERE ${conditions.join(' AND ')}`
+        : '';
+
+    return db.prepare(`
+        SELECT
+            Characters.character_id,
+            Characters.name,
+            Characters.element,
+            Characters.rarity,
+            Characters.weapon_type,
+            Games.game_name
+        FROM Characters
+        INNER JOIN Games ON Games.game_id = Characters.game_id
+        ${whereClause}
+        ORDER BY Games.game_name, Characters.name
+    `).all(...params);
+}
 
 function parsePositiveInt(value) {
     if (typeof value !== 'string' && typeof value !== 'number') {
@@ -77,25 +172,20 @@ function redirectToCollection(req, res, message) {
     });
 }
 
-// General character catalogue
+// General character catalogue with combined filtering and search
 router.get('/', (req, res) => {
     try {
         const db = getConnection();
+        const { games, elements } = getFilterOptions(db);
+        const filters = parseCharacterFilters(req.query, games, elements);
+        const characters = getFilteredCharacters(db, filters);
 
-        const characters = db.prepare(`
-            SELECT
-                Characters.character_id,
-                Characters.name,
-                Characters.element,
-                Characters.rarity,
-                Characters.weapon_type,
-                Games.game_name
-            FROM Characters
-            INNER JOIN Games ON Games.game_id = Characters.game_id
-            ORDER BY Games.game_name, Characters.name
-        `).all();
-
-        res.render('characters', { characters });
+        res.render('characters', {
+            characters,
+            games,
+            elements,
+            filters
+        });
     } catch (error) {
         console.error('Characters page error:', error);
         res.status(500).send('Unable to load characters.');

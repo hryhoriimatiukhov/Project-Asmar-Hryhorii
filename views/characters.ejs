@@ -14,8 +14,84 @@
         <h2>Character Catalogue</h2>
         <p>Explore characters from both worlds.</p>
 
+        <section class="catalogue-controls" aria-label="Character filters">
+            <form action="/characters" method="GET" class="filter-form" id="character-filter-form">
+                <input type="hidden" name="game" id="game-filter-input" value="<%= filters.game %>">
+
+                <div class="game-filter-group" role="group" aria-label="Filter by game">
+                    <button
+                        type="button"
+                        class="game-filter-btn <%= !filters.game ? 'active' : '' %>"
+                        data-game=""
+                        aria-pressed="<%= !filters.game ? 'true' : 'false' %>"
+                    >
+                        All Games
+                    </button>
+
+                    <% games.forEach(gameName => { %>
+                        <button
+                            type="button"
+                            class="game-filter-btn <%= filters.game === gameName ? 'active' : '' %>"
+                            data-game="<%= gameName %>"
+                            aria-pressed="<%= filters.game === gameName ? 'true' : 'false' %>"
+                        >
+                            <%= gameName %>
+                        </button>
+                    <% }) %>
+                </div>
+
+                <div class="filter-fields">
+                    <div class="filter-field filter-search-field">
+                        <label for="search-filter">Search</label>
+                        <input
+                            type="search"
+                            id="search-filter"
+                            name="search"
+                            placeholder="Search characters..."
+                            value="<%= filters.search %>"
+                        >
+                    </div>
+
+                    <div class="filter-field">
+                        <label for="element-filter">Element</label>
+                        <select id="element-filter" name="element">
+                            <option value="" <%= !filters.element ? 'selected' : '' %>>All Elements</option>
+                            <% elements.forEach(elementName => { %>
+                                <option
+                                    value="<%= elementName %>"
+                                    <%= filters.element === elementName ? 'selected' : '' %>
+                                >
+                                    <%= elementName %>
+                                </option>
+                            <% }) %>
+                        </select>
+                    </div>
+
+                    <div class="filter-field">
+                        <label for="rarity-filter">Rarity</label>
+                        <select id="rarity-filter" name="rarity">
+                            <option value="" <%= filters.rarity === null ? 'selected' : '' %>>All Rarities</option>
+                            <option value="4" <%= filters.rarity === 4 ? 'selected' : '' %>>4 Stars</option>
+                            <option value="5" <%= filters.rarity === 5 ? 'selected' : '' %>>5 Stars</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-actions">
+                        <button type="submit" class="filter-apply-btn">Filter</button>
+                        <a href="/characters" class="filter-reset-btn">Reset Filters</a>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <p class="results-count">
+            Showing <strong><%= characters.length %></strong> <%= characters.length === 1 ? 'character' : 'characters' %>
+        </p>
+
         <% if (characters.length === 0) { %>
-            <p>No characters found.</p>
+            <div class="empty-state">
+                <p>No characters found.</p>
+            </div>
         <% } else { %>
 
             <div class="character-grid">
@@ -54,6 +130,28 @@
 
         <% } %>
     </main>
+
+    <script>
+        (function () {
+            const filterForm = document.getElementById('character-filter-form');
+            const gameInput = document.getElementById('game-filter-input');
+            const gameButtons = filterForm.querySelectorAll('.game-filter-btn');
+            const autoSubmitSelects = filterForm.querySelectorAll('select');
+
+            gameButtons.forEach((button) => {
+                button.addEventListener('click', () => {
+                    gameInput.value = button.dataset.game || '';
+                    filterForm.submit();
+                });
+            });
+
+            autoSubmitSelects.forEach((select) => {
+                select.addEventListener('change', () => {
+                    filterForm.submit();
+                });
+            });
+        })();
+    </script>
 
 </body>
 </html>
