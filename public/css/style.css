@@ -790,3 +790,26 @@ main > p {
         display: none !important;
     }
 }
+.site-footer .footer-navigation {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 15px 0;
+    visibility: visible;
+    opacity: 1;
+}
+
+.site-footer .footer-navigation a {
+    display: inline-block;
+    color: #b4c0d8;
+    text-decoration: none;
+    visibility: visible;
+    opacity: 1;
+}
+
+.site-footer .footer-navigation a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
