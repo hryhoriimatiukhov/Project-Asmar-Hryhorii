@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Teyvat &amp; Solaris</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/collection-dashboard.css">
+</head>
+<body>
+  <%- include('header') %>
+  <main class="cdash">
+    <div class="cd-top">
+      <div><small>PERSONAL COLLECTION</small><h1>Dashboard</h1></div>
+      <a href="/characters/my-collection">My Collection ↗</a>
+    </div>
+    <div class="cd-stats">
+      <section><span>Collected</span><strong><%= count %> <em>/ <%= total %></em></strong></section>
+      <section><span>Average level</span><strong><%= average %> <em>/ 90</em></strong></section>
+      <section><span>Built or maxed</span><strong><%= ready %> <em>/ <%= count %></em></strong></section>
+    </div>
+    <% if (!count) { %>
+      <section class="cd-empty"><h2>Start your collection</h2><p>Add your first character to see levels and build progress here.</p><a href="/characters">Explore Characters →</a></section>
+    <% } else { %>
+      <div class="cd-charts">
+        <section><h2>Collection by game</h2>
+          <% games.forEach(game => { %>
+            <div class="cd-game">
+              <div><span><%= game.name %></span><b><%= game.count %> / <%= game.total %></b></div>
+              <progress max="<%= game.total %>" value="<%= game.count %>" aria-label="<%= game.name %>"></progress>
+            </div>
+          <% }) %>
+        </section>
+        <section><h2>Build status</h2>
+          <div class="cd-breakdown">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <g transform="rotate(-90 60 60)" fill="none" stroke-width="12">
+                <% statuses.forEach(s => { if (s.count) { %>
+                  <circle cx="60" cy="60" r="51" pathLength="100" stroke="<%= s.color %>" stroke-dasharray="<%= s.size %> 100" stroke-dashoffset="<%= -s.offset %>"/>
+                <% } }) %>
+              </g>
+              <text x="60" y="68" text-anchor="middle" fill="#fff" font-size="24"><%= count %></text>
+            </svg>
+            <div><% statuses.forEach(s => { %>
+              <div class="cd-key"><svg width="10" height="10" aria-hidden="true"><circle cx="5" cy="5" r="5" fill="<%= s.color %>"/></svg><span><%= s.name %></span><b><%= s.count %></b></div>
+            <% }) %></div>
+          </div>
+        </section>
+      </div>
+      <h2>Highest levels</h2>
+      <div class="cd-heroes">
+        <% leaders.forEach(c => { %>
+          <a href="/characters/<%= c.character_id %>">
+            <% if (c.image_path) { %><img src="<%= c.image_path %>" alt=""><% } %>
+            <div><b><%= c.name %></b><span>Lv. <%= c.level %></span></div>
+            <progress max="90" value="<%= c.level %>" aria-label="<%= c.name %> level"></progress>
+          </a>
+        <% }) %>
+      </div>
+    <% } %>
+  </main>
+</body>
+</html>

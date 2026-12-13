@@ -329,6 +329,7 @@ router.post('/my-collection/:id/delete', requireAuth, (req, res) => {
     }
 });
 
+require('./collectionDashboard')(router, getConnection);
 require('./characterGuide')(router, getConnection);
 
 module.exports = router;
