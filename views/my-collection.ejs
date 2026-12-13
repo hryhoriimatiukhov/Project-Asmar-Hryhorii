@@ -37,6 +37,7 @@
                     <article class="character-card">
                         <div class="character-info">
                             <% if (character.image_path) { %>
+    <a href="/characters/<%= character.character_id %>">
     <div class="character-image">
         <img
             src="<%= character.image_path %>"
@@ -44,9 +45,15 @@
             loading="lazy"
         >
     </div>
+</a>
 <% } %>
                             <span class="game-name"><%= character.game_name %></span>
-                            <h2><%= character.name %></h2>
+                            <h2>
+    <a href="/characters/<%= character.character_id %>"
+       style="color: inherit; text-decoration: none;">
+        <%= character.name %>
+    </a>
+</h2>
                             <p><%= character.element %> · <%= character.weapon_type %></p>
                             <p>Rarity: <%= character.rarity %> ★</p>
                             <p>Level: <%= character.level %></p>

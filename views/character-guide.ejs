@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= character.name %> | Teyvat &amp; Solaris</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/character-guide.css">
+</head>
+<body>
+  <%- include('header') %>
+  <main class="guide">
+    <a class="back" href="/characters">← Back to Catalogue</a>
+    <section class="intro">
+      <% if (character.image_path) { %>
+        <img src="<%= character.image_path %>" alt="<%= character.name %>">
+      <% } %>
+      <div>
+        <small><%= character.game_name %></small>
+        <h1><%= character.name %></h1>
+        <strong><%= '★'.repeat(character.rarity) %> · <%= character.element %> · <%= character.weapon_type %></strong>
+        <% if (guide) { %>
+          <h2><%= guide.build %></h2>
+          <p><%= guide.role %> · <%= guide.description %></p>
+        <% } %>
+        <% if (!user) { %>
+          <a class="action" href="/auth/login">Log in to add</a>
+        <% } else if (collected) { %>
+          <a class="action" href="/characters/my-collection">View My Collection</a>
+        <% } else { %>
+          <form action="/characters/add" method="POST">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <input type="hidden" name="character_id" value="<%= character.character_id %>">
+            <button type="submit" class="action">Add to My Collection</button>
+          </form>
+        <% } %>
+      </div>
+    </section>
+    <% if (guide) { const gear = guide.equipment; %>
+      <section>
+        <h2>Recommended Weapons</h2>
+        <div class="picks">
+          <% weapons.forEach(item => { %>
+            <figure>
+              <% if (item.image) { %>
+                <div class="illustration"><img src="<%= item.image %>" alt=""></div>
+              <% } %>
+              <figcaption><%= item.name %></figcaption>
+            </figure>
+          <% }) %>
+        </div>
+        <p class="tip"><%= guide.tip %></p>
+      </section>
+      <section>
+        <small><%= gear.artifactSet ? 'Recommended Artifacts' : 'Recommended Echoes' %></small>
+        <h2><%= gear.artifactSet ? gear.artifactSet.name : gear.sonataSet %> <strong>· <%= gear.pieces %> pieces</strong></h2>
+        <% if (gear.mainEcho) { %><p>Main Echo · <%= gear.mainEcho.name %></p><% } %>
+        <dl>
+          <% guide.mainStats.forEach(row => { %>
+            <div><dt><%= row.slot %></dt><dd><%= row.stat %></dd></div>
+          <% }) %>
+        </dl>
+      </section>
+      <section>
+        <h2>Recommended Teammates</h2>
+        <div class="picks">
+          <% teammates.forEach(item => { %>
+            <figure>
+              <% if (item.image) { %>
+                <div class="illustration"><img src="<%= item.image %>" alt=""></div>
+              <% } %>
+              <figcaption><%= item.name %></figcaption>
+            </figure>
+          <% }) %>
+        </div>
+      </section>
+      <a class="reference" href="<%= guide.source %>">Build reference · <%= gear.artifactSet ? 'KeqingMains' : 'Prydwen' %> ↗</a>
+    <% } %>
+  </main>
+</body>
+</html>

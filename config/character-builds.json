@@ -1,0 +1,490 @@
+[
+  {
+    "name": "Amber",
+    "game": "Genshin Impact",
+    "element": "Pyro",
+    "build": "Charged Shot Melt",
+    "role": "On-field DPS",
+    "description": "Apply Cryo with Rosaria, then aim a fully charged Pyro shot at the enemy. Zhongli shields Amber while she aims, and Bennett boosts her attack.",
+    "weapons": [
+      {
+        "name": "Amos' Bow",
+        "image": "/images/weapons/amos-bow.webp"
+      },
+      {
+        "name": "Hamayumi",
+        "image": "/images/weapons/hamayumi.webp"
+      },
+      {
+        "name": "Sharpshooter's Oath",
+        "image": "/images/weapons/sharpshooters-oath.webp"
+      }
+    ],
+    "equipment": {
+      "artifactSet": {
+        "name": "Wanderer's Troupe"
+      },
+      "pieces": 4
+    },
+    "mainStats": [
+      {
+        "slot": "Sands",
+        "stat": "Elemental Mastery"
+      },
+      {
+        "slot": "Goblet",
+        "stat": "Pyro DMG Bonus"
+      },
+      {
+        "slot": "Circlet",
+        "stat": "CRIT Rate or CRIT DMG"
+      }
+    ],
+    "teammates": [
+      {
+        "name": "Rosaria",
+        "image": "/images/teams/rosaria.webp"
+      },
+      {
+        "name": "Zhongli",
+        "image": "/images/teams/zhongli.webp"
+      },
+      {
+        "name": "Bennett",
+        "image": "/images/teams/bennett.jpg"
+      }
+    ],
+    "tip": "Aim for weak points with Sharpshooter’s Oath. Against enemies without one, keep a balanced CRIT ratio.",
+    "source": "https://keqingmains.com/q/amber-quickguide/"
+  },
+  {
+    "name": "Kaeya",
+    "game": "Genshin Impact",
+    "element": "Cryo",
+    "build": "Freeze",
+    "role": "Off-field support",
+    "description": "Use Kaeya’s Skill to generate energy for Ayaka. His Burst follows the active character and applies Cryo at close range.",
+    "weapons": [
+      {
+        "name": "Favonius Sword",
+        "image": "/images/weapons/favonius-sword.png"
+      },
+      {
+        "name": "Amenoma Kageuchi",
+        "image": "/images/weapons/amenoma-kageuchi.png"
+      },
+      {
+        "name": "Fleuve Cendre Ferryman",
+        "image": "/images/weapons/fleuve-cendre-ferryman.png"
+      }
+    ],
+    "equipment": {
+      "artifactSet": {
+        "name": "Noblesse Oblige"
+      },
+      "pieces": 4
+    },
+    "mainStats": [
+      {
+        "slot": "Sands",
+        "stat": "Energy Recharge or ATK%"
+      },
+      {
+        "slot": "Goblet",
+        "stat": "Cryo DMG Bonus"
+      },
+      {
+        "slot": "Circlet",
+        "stat": "CRIT Rate"
+      }
+    ],
+    "teammates": [
+      {
+        "name": "Furina",
+        "image": "/images/teams/furina.png"
+      },
+      {
+        "name": "Ayaka",
+        "image": "/images/teams/ayaka.png"
+      },
+      {
+        "name": "Escoffier",
+        "image": "/images/teams/escoffier.png"
+      }
+    ],
+    "tip": "Build enough Energy Recharge to use the Burst every rotation. With Favonius Sword, land a critical hit before switching.",
+    "source": "https://keqingmains.com/q/kaeya-quickguide/"
+  },
+  {
+    "name": "Lisa",
+    "game": "Genshin Impact",
+    "element": "Electro",
+    "build": "Aggravate",
+    "role": "On-field DPS",
+    "description": "Yaoyao supplies Dendro to enable Quicken. Keep Fischl’s Oz on the field as Lisa triggers Aggravate with her Electro attacks.",
+    "weapons": [
+      {
+        "name": "Kagura's Verity",
+        "image": "/images/weapons/kaguras-verity.png"
+      },
+      {
+        "name": "The Widsith",
+        "image": "/images/weapons/the-widsith.png"
+      },
+      {
+        "name": "Mappa Mare",
+        "image": "/images/weapons/mappa-mare.png"
+      }
+    ],
+    "equipment": {
+      "artifactSet": {
+        "name": "Thundering Fury"
+      },
+      "pieces": 4
+    },
+    "mainStats": [
+      {
+        "slot": "Sands",
+        "stat": "Elemental Mastery or ATK%"
+      },
+      {
+        "slot": "Goblet",
+        "stat": "Electro DMG Bonus"
+      },
+      {
+        "slot": "Circlet",
+        "stat": "CRIT Rate or CRIT DMG"
+      }
+    ],
+    "teammates": [
+      {
+        "name": "Fischl",
+        "image": "/images/teams/fischl.png"
+      },
+      {
+        "name": "Yaoyao",
+        "image": "/images/teams/yaoyao.png"
+      },
+      {
+        "name": "Sucrose",
+        "image": "/images/teams/sucrose.png"
+      }
+    ],
+    "tip": "Use Sucrose to Swirl Electro and group enemies before Lisa takes the field.",
+    "source": "https://keqingmains.com/q/lisa-quickguide/"
+  },
+  {
+    "name": "Traveler",
+    "game": "Genshin Impact",
+    "element": "Anemo",
+    "build": "Swirl",
+    "role": "Anemo support",
+    "description": "Spread Hydro and Electro with Anemo attacks. Swirling an element with Viridescent Venerer lowers enemy resistance to that element.",
+    "weapons": [
+      {
+        "name": "Iron Sting",
+        "image": "/images/weapons/iron-sting.png"
+      },
+      {
+        "name": "Freedom-Sworn",
+        "image": "/images/weapons/freedom-sworn.png"
+      },
+      {
+        "name": "Favonius Sword",
+        "image": "/images/weapons/favonius-sword.png"
+      }
+    ],
+    "equipment": {
+      "artifactSet": {
+        "name": "Viridescent Venerer"
+      },
+      "pieces": 4
+    },
+    "mainStats": [
+      {
+        "slot": "Sands",
+        "stat": "Elemental Mastery"
+      },
+      {
+        "slot": "Goblet",
+        "stat": "Elemental Mastery"
+      },
+      {
+        "slot": "Circlet",
+        "stat": "Elemental Mastery"
+      }
+    ],
+    "teammates": [
+      {
+        "name": "Beidou",
+        "image": "/images/teams/beidou.png"
+      },
+      {
+        "name": "Fischl",
+        "image": "/images/teams/fischl.png"
+      },
+      {
+        "name": "Xingqiu",
+        "image": "/images/teams/xingqiu.png"
+      }
+    ],
+    "tip": "Aim the tornado toward a wall to keep smaller enemies within reach.",
+    "source": "https://keqingmains.com/anemo-traveler/"
+  },
+  {
+    "name": "Rover",
+    "game": "Wuthering Waves",
+    "element": "Spectro",
+    "build": "Spectro Frazzle",
+    "role": "Sub-DPS",
+    "description": "Apply Spectro Frazzle for Phoebe and switch out after using the main Echo. Verina provides healing and team buffs.",
+    "weapons": [
+      {
+        "name": "Emerald of Genesis",
+        "image": "/images/weapons/emerald-of-genesis.png"
+      },
+      {
+        "name": "Blazing Brilliance",
+        "image": "/images/weapons/blazing-brilliance.png"
+      },
+      {
+        "name": "Lunar Cutter",
+        "image": "/images/weapons/lunar-cutter.png"
+      }
+    ],
+    "equipment": {
+      "sonataSet": "Moonlit Clouds",
+      "pieces": 5,
+      "mainEcho": {
+        "name": "Impermanence Heron",
+        "image": "/images/echoes/impermanence-heron.png"
+      }
+    },
+    "mainStats": [
+      {
+        "slot": "4-cost",
+        "stat": "CRIT Rate or CRIT DMG"
+      },
+      {
+        "slot": "3-cost",
+        "stat": "Spectro DMG"
+      },
+      {
+        "slot": "3-cost",
+        "stat": "Spectro DMG"
+      },
+      {
+        "slot": "1-cost",
+        "stat": "ATK%"
+      },
+      {
+        "slot": "1-cost",
+        "stat": "ATK%"
+      }
+    ],
+    "teammates": [
+      {
+        "name": "Phoebe",
+        "image": "/images/teams/phoebe.png"
+      },
+      {
+        "name": "Verina",
+        "image": "/images/teams/verina.png"
+      }
+    ],
+    "tip": "Use Absolution mode on Phoebe and switch directly to her after Rover’s Outro Skill.",
+    "source": "https://www.prydwen.gg/wuthering-waves/characters/rover-spectro"
+  },
+  {
+    "name": "Yangyang",
+    "game": "Wuthering Waves",
+    "element": "Aero",
+    "build": "Energy support",
+    "role": "Sub-DPS",
+    "description": "Pull enemies together with Yangyang’s attacks and pass energy to Xiangli Yao through her Outro Skill.",
+    "weapons": [
+      {
+        "name": "Emerald of Genesis",
+        "image": "/images/weapons/emerald-of-genesis.png"
+      },
+      {
+        "name": "Blazing Brilliance",
+        "image": "/images/weapons/blazing-brilliance.png"
+      },
+      {
+        "name": "Lumingloss",
+        "image": "/images/weapons/lumingloss.png"
+      }
+    ],
+    "equipment": {
+      "sonataSet": "Moonlit Clouds",
+      "pieces": 5,
+      "mainEcho": {
+        "name": "Impermanence Heron",
+        "image": "/images/echoes/impermanence-heron.png"
+      }
+    },
+    "mainStats": [
+      {
+        "slot": "4-cost",
+        "stat": "CRIT Rate or CRIT DMG"
+      },
+      {
+        "slot": "3-cost",
+        "stat": "Aero DMG"
+      },
+      {
+        "slot": "3-cost",
+        "stat": "Aero DMG"
+      },
+      {
+        "slot": "1-cost",
+        "stat": "ATK%"
+      },
+      {
+        "slot": "1-cost",
+        "stat": "ATK%"
+      }
+    ],
+    "teammates": [
+      {
+        "name": "Xiangli Yao",
+        "image": "/images/teams/xiangli-yao.png"
+      },
+      {
+        "name": "Shorekeeper",
+        "image": "/images/teams/shorekeeper.png"
+      }
+    ],
+    "tip": "Use the Heron before switching to Xiangli Yao so he receives the buffs.",
+    "source": "https://www.prydwen.gg/wuthering-waves/characters/yangyang"
+  },
+  {
+    "name": "Chixia",
+    "game": "Wuthering Waves",
+    "element": "Fusion",
+    "build": "Fusion skill damage",
+    "role": "On-field DPS",
+    "description": "Build Thermobaric Bullets, then hold the Resonance Skill for sustained fire. Finish the sequence with Boom Boom.",
+    "weapons": [
+      {
+        "name": "The Last Dance",
+        "image": "/images/weapons/the-last-dance.png"
+      },
+      {
+        "name": "Static Mist",
+        "image": "/images/weapons/static-mist.png"
+      },
+      {
+        "name": "Thunderbolt",
+        "image": "/images/weapons/thunderbolt.png"
+      }
+    ],
+    "equipment": {
+      "sonataSet": "Molten Rift",
+      "pieces": 5,
+      "mainEcho": {
+        "name": "Nightmare: Inferno Rider",
+        "image": "/images/echoes/nightmare-inferno-rider.png"
+      }
+    },
+    "mainStats": [
+      {
+        "slot": "4-cost",
+        "stat": "CRIT Rate or CRIT DMG"
+      },
+      {
+        "slot": "3-cost",
+        "stat": "Fusion DMG"
+      },
+      {
+        "slot": "3-cost",
+        "stat": "Fusion DMG"
+      },
+      {
+        "slot": "1-cost",
+        "stat": "ATK%"
+      },
+      {
+        "slot": "1-cost",
+        "stat": "ATK%"
+      }
+    ],
+    "teammates": [
+      {
+        "name": "Brant",
+        "image": "/images/teams/brant.png"
+      },
+      {
+        "name": "Verina",
+        "image": "/images/teams/verina.png"
+      }
+    ],
+    "tip": "Switch from Brant to Chixia to amplify her Fusion and Resonance Skill damage.",
+    "source": "https://www.prydwen.gg/wuthering-waves/characters/chixia"
+  },
+  {
+    "name": "Baizhi",
+    "game": "Wuthering Waves",
+    "element": "Glacio",
+    "build": "Healing support",
+    "role": "Healer",
+    "description": "Keep the team healthy with Baizhi and her companion You’tan. Healing activates the team attack bonus from Rejuvenating Glow.",
+    "weapons": [
+      {
+        "name": "Variation",
+        "image": "/images/weapons/variation.png"
+      },
+      {
+        "name": "Stellar Symphony",
+        "image": "/images/weapons/stellar-symphony.png"
+      },
+      {
+        "name": "Rectifier of Voyager",
+        "image": "/images/weapons/rectifier-of-voyager.png"
+      }
+    ],
+    "equipment": {
+      "sonataSet": "Rejuvenating Glow",
+      "pieces": 5,
+      "mainEcho": {
+        "name": "Fallacy of No Return",
+        "image": "/images/echoes/fallacy-of-no-return.png"
+      }
+    },
+    "mainStats": [
+      {
+        "slot": "4-cost",
+        "stat": "HP%"
+      },
+      {
+        "slot": "3-cost",
+        "stat": "Energy Regen"
+      },
+      {
+        "slot": "3-cost",
+        "stat": "Energy Regen"
+      },
+      {
+        "slot": "1-cost",
+        "stat": "HP%"
+      },
+      {
+        "slot": "1-cost",
+        "stat": "HP%"
+      }
+    ],
+    "teammates": [
+      {
+        "name": "Brant",
+        "image": "/images/teams/brant.png"
+      },
+      {
+        "name": "Chixia",
+        "image": "/images/teams/chixia.png"
+      }
+    ],
+    "tip": "Prioritize Energy Regen for reliable access to Resonance Liberation, then increase HP for stronger healing.",
+    "source": "https://www.prydwen.gg/wuthering-waves/characters/baizhi"
+  }
+]

@@ -99,19 +99,19 @@
 
                     <article class="character-card">
                         <% if (character.image_path) { %>
-    <div class="character-image">
+    <a href="/characters/<%= character.character_id %>"><div class="character-image">
         <img
             src="<%= character.image_path %>"
             alt="<%= character.name %>"
             loading="lazy"
         >
-    </div>
+    </div></a>
 <% } %>
                         <span class="game-name">
                             <%= character.game_name %>
                         </span>
 
-                        <h3><%= character.name %></h3>
+                        <h3><a href="/characters/<%= character.character_id %>" style="color:inherit"><%= character.name %></a></h3>
 
                         <p>Element: <%= character.element %></p>
                         <p>Weapon: <%= character.weapon_type %></p>
