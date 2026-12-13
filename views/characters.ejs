@@ -5,14 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Character Catalogue | Teyvat & Solaris</title>
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/catalogue.css">
 </head>
-<body>
+<body class="catalogue-page">
 
 <%- include('header') %>
 
-    <main>
-        <h2>Character Catalogue</h2>
-        <p>Explore characters from both worlds.</p>
+    <main class="catalogue-container">
+
+    <div class="catalogue-banner">
+        <span>EXPLORE TWO WORLDS</span>
+        <h1>Character Catalogue</h1>
+        <p>Explore characters from Genshin Impact & Wuthering Waves.</p>
+    </div>
 
         <section class="catalogue-controls" aria-label="Character filters">
             <form action="/characters" method="GET" class="filter-form" id="character-filter-form">
@@ -78,7 +83,7 @@
 
                     <div class="filter-actions">
                         <button type="submit" class="filter-apply-btn">Filter</button>
-                        <a href="/characters" class="filter-reset-btn">Reset Filters</a>
+                        <a href="/characters?game=" class="filter-reset-btn">Reset Filters</a>
                     </div>
                 </div>
             </form>
@@ -161,6 +166,7 @@
             });
         })();
     </script>
+    <%- include('footer') %>
 
 </body>
 </html>

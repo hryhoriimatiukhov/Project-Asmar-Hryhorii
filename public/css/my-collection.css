@@ -1,0 +1,158 @@
+/* Moonlit lotus background */
+
+body.collection-page {
+    min-height: 100vh;
+    background:
+        linear-gradient(
+            rgba(5, 18, 35, 0.45),
+            rgba(5, 18, 35, 0.70)
+        ),
+        url('/images/collection-bg.png')
+        center / cover no-repeat fixed;
+}
+
+.collection-page .container {
+    width: 92%;
+    max-width: 1200px;
+    margin: 40px auto 80px;
+    background: transparent;
+}
+
+/* Character banner */
+
+.collection-page .collection-banner {
+    min-height: 380px;
+    padding: 35px;
+    margin-bottom: 26px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5, 20, 40, 0.90),
+            rgba(5, 20, 40, 0.35) 45%,
+            transparent 75%
+        ),
+        url('/images/collection-banner.png')
+        center 15% / cover no-repeat;
+
+    border: 1px solid #78d5e8;
+    border-radius: 18px;
+    box-shadow: 0 0 25px rgba(80, 210, 235, 0.30);
+}
+
+.collection-banner span {
+    color: #a4efff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.collection-banner h1 {
+    color: #d0f5ff;
+    font-size: clamp(30px, 4vw, 46px);
+    margin: 12px 0;
+    text-align: left;
+    text-shadow: 0 0 20px rgba(100, 220, 255, 0.60);
+}
+
+.collection-banner p {
+    color: #e0f6ff;
+    text-align: left;
+    margin: 0;
+}
+
+/* Glass character cards */
+
+.collection-page .character-card,
+.collection-page .empty-state {
+    background: rgba(10, 30, 50, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(120, 213, 232, 0.45);
+    border-radius: 18px;
+    box-shadow: 0 0 18px rgba(80, 210, 235, 0.15);
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.collection-page .character-card:hover {
+    border-color: #a4efff;
+    box-shadow: 0 0 25px rgba(80, 210, 235, 0.30);
+}
+
+.collection-page .character-card h2 {
+    color: #d0f5ff;
+}
+
+.collection-page .character-card p,
+.collection-page .empty-state p {
+    color: #d0e7f2;
+}
+
+.collection-page .character-image img {
+    border-radius: 12px;
+}
+
+/* Collection editing forms */
+
+.collection-page .collection-edit-form,
+.collection-page .collection-delete-form {
+    background: transparent;
+    box-shadow: none;
+    border: none;
+}
+
+.collection-page .collection-edit-form label {
+    color: #a4efff;
+}
+
+.collection-page .collection-edit-form input,
+.collection-page .collection-edit-form select {
+    background: rgba(8, 24, 42, 0.95);
+    color: #e0f6ff;
+    border: 1px solid #497d96;
+    border-radius: 8px;
+}
+
+.collection-page .collection-edit-form input:focus,
+.collection-page .collection-edit-form select:focus {
+    border-color: #78d5e8;
+    outline: none;
+    box-shadow: 0 0 10px rgba(80, 210, 235, 0.25);
+}
+
+/* Glowing buttons */
+
+.collection-page .btn-save,
+.collection-page .empty-state .button {
+    background: linear-gradient(135deg, #a4efff, #54b9d6);
+    color: #092334;
+    border: 1px solid #78d5e8;
+    box-shadow: 0 0 12px rgba(80, 210, 235, 0.25);
+}
+
+.collection-page .btn-save:hover {
+    background: linear-gradient(135deg, #d0f5ff, #78d5e8);
+}
+
+.collection-page .btn-delete {
+    background: rgba(140, 45, 70, 0.25);
+    color: #ffb6c8;
+    border: 1px solid #b65b80;
+}
+
+.collection-page .btn-delete:hover {
+    background: rgba(170, 55, 85, 0.45);
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+    .collection-page .collection-banner {
+        min-height: 220px;
+        padding: 20px;
+    }
+}

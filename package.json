@@ -1,13 +1,22 @@
+
 {
   "name": "teyvat-solaris",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "A game companion for Genshin Impact and Wuthering Waves",
+  "main": "app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "",
+    "start": "node app.js",
+    "db:init": "node database/init-demo.js",
+    "db:images": "node config/update-images.js",
+    "test": "node config/test-db.js"
+},
+  "keywords": [
+    "genshin-impact",
+    "wuthering-waves",
+    "game-companion",
+    "sqlite"
+  ],
+  "author": "Asmar Abdalova and Hryhorii Matiukhov",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {

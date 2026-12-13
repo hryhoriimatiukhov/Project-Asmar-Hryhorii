@@ -7,6 +7,7 @@ const { csrfProtection } = require('./middleware/csrf');
 
 const authRoutes = require('./routes/authRoutes');
 const characterRoutes = require('./routes/characterRoutes');
+const adminRoutes = require('./routes/adminRoutes');
 
 const app = express();
 const PORT = 3000;
@@ -41,6 +42,7 @@ app.use((req, res, next) => {
 // Routes
 app.use('/auth', authRoutes);
 app.use('/characters', characterRoutes);
+app.use('/admin', adminRoutes);
 
 // Home route
 app.get('/', async (req, res) => {

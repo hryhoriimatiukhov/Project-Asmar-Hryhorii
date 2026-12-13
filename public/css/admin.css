@@ -1,0 +1,473 @@
+.admin-page {
+    min-height: 100vh;
+    background: #111522;
+    color: #f5f2ff;
+    font-family: system-ui, sans-serif;
+}
+
+.admin-container {
+    width: min(1200px, 92%);
+    margin: 45px auto 80px;
+    text-align: left;
+}
+
+.admin-container * {
+    box-sizing: border-box;
+}
+
+/* Page heading */
+
+.admin-heading {
+    margin-bottom: 30px;
+    padding: 30px;
+    background: linear-gradient(120deg, #29213f, #191c2d);
+    border: 1px solid #413858;
+    border-radius: 18px;
+}
+
+.admin-heading span {
+    color: #b4a6ff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.admin-heading h1 {
+    font-size: 42px;
+    color: #f5f2ff;
+    margin: 10px 0;
+    text-align: left;
+}
+
+.admin-heading p {
+    color: #bfc0d5;
+    margin: 0;
+}
+
+/* Statistics */
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.admin-card {
+    background: linear-gradient(135deg, #29233d, #202333);
+    border: 1px solid #39364e;
+    border-radius: 16px;
+    padding: 24px;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.admin-card:hover {
+    transform: translateY(-4px);
+    border-color: #b4a6ff;
+}
+
+.admin-card p {
+    color: #c3bfd8;
+    font-size: 14px;
+    margin: 0;
+}
+
+.admin-card h2 {
+    color: #c1afff;
+    font-size: 36px;
+    margin: 10px 0 0;
+    text-align: left;
+}
+
+/* Management sections */
+
+.admin-section {
+    background: #1d2030;
+    border: 1px solid #34364c;
+    border-radius: 18px;
+    padding: 25px;
+    margin-bottom: 24px;
+}
+
+.admin-section h2 {
+    color: #f5f2ff;
+    font-size: 23px;
+    margin: 0 0 22px;
+    text-align: left;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+/* Tables */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.admin-table th {
+    background: #29263d;
+    color: #c1afff;
+    font-size: 13px;
+    padding: 15px;
+    border-bottom: 1px solid #45415a;
+}
+
+.admin-table td {
+    padding: 15px;
+    color: #e0dfee;
+    border-bottom: 1px solid #303247;
+}
+
+.admin-table tbody tr:hover {
+    background: #28283c;
+}
+
+.character-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+}
+
+.character-info img {
+    width: 55px;
+    height: 55px;
+    object-fit: cover;
+    object-position: center 25%;
+    border-radius: 10px;
+    border: 1px solid #45415a;
+}
+
+/* User roles */
+
+.role-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.role-badge.admin {
+    background: #42335e;
+    color: #d3baff;
+}
+
+.role-badge.user {
+    background: #283d48;
+    color: #9bd8df;
+}
+
+/* Game cards */
+
+.admin-games {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.admin-game-card {
+    background: #25273a;
+    border: 1px solid #3b3b52;
+    border-radius: 14px;
+    padding: 22px;
+}
+
+.admin-game-card h3 {
+    color: #c1afff;
+    margin: 0 0 12px;
+}
+
+.admin-game-card p {
+    color: #bfc0d5;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Action buttons */
+
+.admin-btn {
+    display: inline-block;
+    background: #b4a6ff;
+    color: #171326;
+    border: none;
+    border-radius: 9px;
+    padding: 10px 16px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.admin-btn:hover {
+    background: #d0c6ff;
+}
+
+.admin-btn.edit {
+    background: #3d3458;
+    color: #d0baff;
+}
+
+.admin-btn.delete {
+    background: #492b39;
+    color: #ff9cae;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+    .admin-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-container {
+        margin-top: 24px;
+    }
+
+    .admin-heading {
+        padding: 22px;
+    }
+
+    .admin-heading h1 {
+        font-size: 30px;
+    }
+
+    .admin-card {
+        padding: 16px;
+    }
+
+    .admin-card h2 {
+        font-size: 28px;
+    }
+
+    .admin-section {
+        padding: 16px;
+    }
+
+    .admin-games {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        flex-wrap: wrap;
+    }
+}
+/* Character management forms */
+
+.admin-add-form {
+    margin-bottom: 24px;
+}
+
+.admin-container summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+.admin-container summary::-webkit-details-marker {
+    display: none;
+}
+
+.admin-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    background: #25273a;
+    border: 1px solid #45415a;
+    border-radius: 14px;
+    padding: 22px;
+    margin-top: 16px;
+    width: 100%;
+    max-width: none;
+}
+
+.admin-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #d0cbe5;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+}
+
+.admin-form input,
+.admin-form select {
+    width: 100%;
+    padding: 12px;
+    background: #171926;
+    color: #f5f2ff;
+    border: 1px solid #45415a;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+.admin-form input:focus,
+.admin-form select:focus {
+    border-color: #b4a6ff;
+    box-shadow: 0 0 0 3px rgba(180, 166, 255, 0.12);
+}
+
+.admin-form input::placeholder {
+    color: #77788f;
+}
+
+.admin-form button {
+    grid-column: 1 / -1;
+    width: 100%;
+}
+
+.admin-actions {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.admin-actions form {
+    margin: 0;
+    max-width: none;
+}
+
+.admin-actions > form {
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    width: auto;
+}
+
+.admin-edit .admin-form {
+    grid-template-columns: 1fr;
+    width: 260px;
+    margin-top: 12px;
+    white-space: normal;
+}
+
+.admin-btn.edit:hover {
+    background: #51436f;
+}
+
+.admin-btn.delete:hover {
+    background: #71394b;
+}
+
+@media (max-width: 600px) {
+    .admin-form {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+}
+/* Cosmic background */
+
+.admin-page {
+    background:
+        linear-gradient(
+            rgba(9, 8, 30, 0.45),
+            rgba(9, 8, 30, 0.65)
+        ),
+        url('/images/admin-bg.png')
+        center / cover no-repeat fixed;
+}
+
+/* Character banner */
+
+.admin-heading {
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 35px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(12, 8, 35, 0.95) 0%,
+            rgba(12, 8, 35, 0.45) 35%,
+            rgba(12, 8, 35, 0.05) 70%
+        ),
+        url('/images/admin-banner.png')
+        center 32% / cover no-repeat;
+
+    border: 1px solid #9870df;
+    border-radius: 18px;
+    box-shadow: 0 0 25px rgba(139, 92, 246, 0.25);
+}
+
+.admin-heading h1 {
+    color: #d3b4ff;
+    font-size: 46px;
+    text-shadow: 0 0 20px rgba(170, 100, 255, 0.6);
+}
+
+.admin-heading p {
+    color: #eee5ff;
+}
+
+/* Glass effect */
+
+.admin-card,
+.admin-section {
+    background: rgba(19, 16, 54, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(167, 112, 255, 0.45);
+    box-shadow: 0 0 18px rgba(125, 70, 220, 0.12);
+}
+
+.admin-game-card {
+    background: rgba(43, 31, 83, 0.75);
+    border: 1px solid rgba(167, 112, 255, 0.40);
+}
+
+.admin-table th {
+    background: rgba(80, 55, 140, 0.45);
+}
+
+.admin-table tbody tr:hover {
+    background: rgba(140, 90, 220, 0.15);
+}
+
+/* Glowing buttons */
+
+.admin-btn {
+    background: linear-gradient(135deg, #c1a0ff, #9870e5);
+    box-shadow: 0 0 12px rgba(170, 100, 255, 0.25);
+}
+
+.admin-btn.edit {
+    background: rgba(100, 65, 160, 0.25);
+    border: 1px solid #9870df;
+}
+
+.admin-btn.delete {
+    background: rgba(130, 40, 75, 0.25);
+    border: 1px solid #b65b80;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+    .admin-heading {
+        min-height: 220px;
+        padding: 22px;
+    }
+
+    .admin-heading h1 {
+        font-size: 30px;
+    }
+}

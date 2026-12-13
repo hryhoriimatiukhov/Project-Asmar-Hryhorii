@@ -179,7 +179,38 @@ router.get('/', (req, res) => {
     try {
         const db = getConnection();
         const { games, elements } = getFilterOptions(db);
-        const filters = parseCharacterFilters(req.query, games, elements);
+        const query = { ...req.query };
+
+// Read saved game preference
+if (typeof query.game === 'undefined') {
+    const savedGame = (req.headers.cookie || '')
+        .split(';')
+        .map(cookie => cookie.trim())
+        .find(cookie => cookie.startsWith('preferredGame='));
+
+    if (savedGame) {
+        try {
+            query.game = decodeURIComponent(
+                savedGame.slice('preferredGame='.length)
+            );
+        } catch {
+            query.game = '';
+        }
+    }
+}
+
+const filters = parseCharacterFilters(query, games, elements);
+
+// Save the selected game for 30 days
+if (typeof req.query.game === 'string') {
+    res.cookie('preferredGame', filters.game, {
+        maxAge: 30 * 24 * 60 * 60 * 1000,
+        httpOnly: true,
+        sameSite: 'lax',
+        secure: req.secure,
+        path: '/characters'
+    });
+}
         const characters = getFilteredCharacters(db, filters);
 
         res.render('characters', {

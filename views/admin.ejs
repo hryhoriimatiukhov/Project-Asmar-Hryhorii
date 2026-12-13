@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | Teyvat & Solaris</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-page">
+
+    <%- include('header') %>
+
+    <main class="admin-container">
+
+        <div class="admin-heading">
+            <span>ADMINISTRATION</span>
+            <h1>Admin Panel</h1>
+            <p>Manage Teyvat & Solaris</p>
+        </div>
+
+        <div class="admin-stats">
+
+            <div class="admin-card">
+                <p>Total Users</p>
+                <h2><%= stats.users %></h2>
+            </div>
+
+            <div class="admin-card">
+                <p>Characters</p>
+                <h2><%= stats.characters %></h2>
+            </div>
+
+            <div class="admin-card">
+                <p>Games</p>
+                <h2><%= stats.games %></h2>
+            </div>
+
+            <div class="admin-card">
+                <p>Collection Entries</p>
+                <h2><%= stats.collections %></h2>
+            </div>
+
+        </div>
+
+        <section class="admin-section">
+
+            <div class="section-heading">
+                <h2>Manage Characters</h2>
+            </div>
+
+            <details class="admin-add-form">
+                <summary class="admin-btn">+ Add Character</summary>
+
+                <form action="/admin/characters/add"
+                      method="POST"
+                      class="admin-form">
+
+                    <input type="hidden" name="_csrf"
+                           value="<%= csrfToken %>">
+
+                    <label>Character Name
+                        <input type="text" name="name" required>
+                    </label>
+
+                    <label>Game
+                        <select name="game_id" required>
+                            <% games.forEach(game => { %>
+                                <option value="<%= game.game_id %>">
+                                    <%= game.game_name %>
+                                </option>
+                            <% }); %>
+                        </select>
+                    </label>
+
+                    <label>Element
+                        <input type="text" name="element" required>
+                    </label>
+
+                    <label>Rarity
+                        <select name="rarity" required>
+                            <option value="4">4 Stars</option>
+                            <option value="5">5 Stars</option>
+                        </select>
+                    </label>
+
+                    <label>Weapon Type
+                        <input type="text" name="weapon_type" required>
+                    </label>
+
+                    <label>Image Path
+                        <input type="text" name="image_path"
+                               placeholder="/images/catalogue/character.png">
+                    </label>
+
+                    <button type="submit" class="admin-btn">
+                        Add Character
+                    </button>
+
+                </form>
+            </details>
+
+            <div class="table-wrapper">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Character</th>
+                            <th>Game</th>
+                            <th>Element</th>
+                            <th>Rarity</th>
+                            <th>Weapon</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <% characters.forEach(character => { %>
+                            <tr>
+                                <td>
+                                    <div class="character-info">
+                                        <% if (character.image_path) { %>
+                                            <img
+                                                src="<%= character.image_path %>"
+                                                alt="<%= character.name %>"
+                                            >
+                                        <% } %>
+                                        <%= character.name %>
+                                    </div>
+                                </td>
+
+                                <td><%= character.game_name %></td>
+                                <td><%= character.element %></td>
+                                <td><%= character.rarity %> ★</td>
+                                <td><%= character.weapon_type %></td>
+
+                                <td>
+                                    <div class="admin-actions">
+
+                                        <details class="admin-edit">
+                                            <summary class="admin-btn edit">
+                                                Edit
+                                            </summary>
+
+                                            <form
+                                                action="/admin/characters/<%= character.character_id %>/update"
+                                                method="POST"
+                                                class="admin-form">
+
+                                                <input type="hidden"
+                                                       name="_csrf"
+                                                       value="<%= csrfToken %>">
+
+                                                <label>Character Name
+                                                    <input type="text"
+                                                           name="name"
+                                                           value="<%= character.name %>"
+                                                           required>
+                                                </label>
+
+                                                <label>Game
+                                                    <select name="game_id" required>
+                                                        <% games.forEach(game => { %>
+                                                            <option
+                                                                value="<%= game.game_id %>"
+                                                                <%= game.game_id === character.game_id ? 'selected' : '' %>>
+                                                                <%= game.game_name %>
+                                                            </option>
+                                                        <% }); %>
+                                                    </select>
+                                                </label>
+
+                                                <label>Element
+                                                    <input type="text"
+                                                           name="element"
+                                                           value="<%= character.element %>"
+                                                           required>
+                                                </label>
+
+                                                <label>Rarity
+                                                    <select name="rarity" required>
+                                                        <option value="4"
+                                                            <%= character.rarity === 4 ? 'selected' : '' %>>
+                                                            4 Stars
+                                                        </option>
+
+                                                        <option value="5"
+                                                            <%= character.rarity === 5 ? 'selected' : '' %>>
+                                                            5 Stars
+                                                        </option>
+                                                    </select>
+                                                </label>
+
+                                                <label>Weapon Type
+                                                    <input type="text"
+                                                           name="weapon_type"
+                                                           value="<%= character.weapon_type %>"
+                                                           required>
+                                                </label>
+
+                                                <label>Image Path
+                                                    <input type="text"
+                                                           name="image_path"
+                                                           value="<%= character.image_path || '' %>">
+                                                </label>
+
+                                                <button type="submit"
+                                                        class="admin-btn">
+                                                    Save Changes
+                                                </button>
+
+                                            </form>
+                                        </details>
+
+                                        <form
+                                            action="/admin/characters/<%= character.character_id %>/delete"
+                                            method="POST"
+                                            onsubmit="return confirm('Delete this character? This will also remove it from all user collections.');">
+
+                                            <input type="hidden"
+                                                   name="_csrf"
+                                                   value="<%= csrfToken %>">
+
+                                            <button type="submit"
+                                                    class="admin-btn delete">
+                                                Delete
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <section class="admin-section">
+
+            <h2>Manage Users</h2>
+
+            <div class="table-wrapper">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <% users.forEach(account => { %>
+                            <tr>
+                                <td><%= account.user_id %></td>
+                                <td><%= account.username %></td>
+                                <td><%= account.email %></td>
+                                <td>
+                                    <span class="role-badge <%= account.role %>">
+                                        <%= account.role %>
+                                    </span>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <section class="admin-section">
+
+            <h2>Manage Games</h2>
+
+            <div class="admin-games">
+                <% games.forEach(game => { %>
+                    <div class="admin-game-card">
+                        <h3><%= game.game_name %></h3>
+                        <p><%= game.description || '' %></p>
+                    </div>
+                <% }); %>
+            </div>
+
+        </section>
+
+    </main>
+    <%- include('footer') %>
+</body>
+</html>

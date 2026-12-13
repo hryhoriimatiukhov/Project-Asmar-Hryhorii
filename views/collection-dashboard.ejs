@@ -12,7 +12,13 @@
   <main class="cdash">
     <div class="cd-top">
       <div><small>PERSONAL COLLECTION</small><h1>Dashboard</h1></div>
-      <a href="/characters/my-collection">My Collection ↗</a>
+      <div class="cd-actions">
+    <button type="button" class="cd-print-btn" onclick="window.print()">
+        Print Report
+    </button>
+
+    <a href="/characters/my-collection">My Collection ↗</a>
+</div>
     </div>
     <div class="cd-stats">
       <section><span>Collected</span><strong><%= count %> <em>/ <%= total %></em></strong></section>
@@ -59,5 +65,6 @@
       </div>
     <% } %>
   </main>
+  <%- include('footer') %>
 </body>
 </html>

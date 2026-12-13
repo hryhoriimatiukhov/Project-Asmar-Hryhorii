@@ -1,0 +1,236 @@
+/* Festival background */
+
+body.catalogue-page {
+    min-height: 100vh;
+    background:
+        linear-gradient(
+            rgba(15, 10, 25, 0.55),
+            rgba(15, 10, 25, 0.75)
+        ),
+        url('/images/catalog-bg.png')
+        center / cover no-repeat fixed;
+}
+
+.catalogue-page .catalogue-container {
+    width: 92%;
+    max-width: 1200px;
+    margin: 40px auto 80px;
+    background: transparent;
+}
+
+/* Character banner */
+
+.catalogue-banner {
+    min-height: 280px;
+    padding: 35px;
+    margin-bottom: 26px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(25, 12, 20, 0.90),
+            rgba(25, 12, 20, 0.30) 45%,
+            transparent 75%
+        ),
+        url('/images/catalog-banner.png')
+        center 35% / cover no-repeat;
+
+    border: 1px solid #e8ad65;
+    border-radius: 18px;
+    box-shadow: 0 0 25px rgba(255, 170, 80, 0.30);
+}
+
+.catalogue-banner span {
+    color: #ffd18c;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.catalogue-banner h1 {
+    color: #ffe0ad;
+    font-size: clamp(30px, 4vw, 46px);
+    margin: 12px 0;
+    text-align: left;
+    text-shadow: 0 0 20px rgba(255, 160, 70, 0.65);
+}
+
+.catalogue-banner p {
+    color: #fff0dc;
+    text-align: left;
+    margin: 0;
+}
+
+/* Glass effect */
+
+.catalogue-page .catalogue-controls,
+.catalogue-page .character-card,
+.catalogue-page .empty-state {
+    background: rgba(30, 20, 40, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(232, 173, 101, 0.45);
+    border-radius: 18px;
+    box-shadow: 0 0 18px rgba(255, 160, 70, 0.12);
+}
+
+/* Character cards */
+
+.catalogue-page .character-card {
+    transition: box-shadow 0.25s, border-color 0.25s;
+}
+
+.catalogue-page .character-card:hover {
+    border-color: #ffd18c;
+    box-shadow: 0 0 25px rgba(255, 170, 80, 0.35);
+}
+
+.catalogue-page .character-card h3 {
+    color: #ffe0ad;
+}
+
+.catalogue-page .character-card p,
+.catalogue-page .results-count {
+    color: #eee3dc;
+}
+
+/* Filter controls */
+
+.catalogue-page .filter-field label {
+    color: #ffd18c;
+}
+
+.catalogue-page .filter-field input,
+.catalogue-page .filter-field select {
+    background: #241c30;
+    color: #fff0dc;
+    border: 1px solid #92704e;
+}
+
+.catalogue-page .game-filter-btn.active,
+.catalogue-page .filter-apply-btn,
+.catalogue-page .character-card button {
+    background: linear-gradient(135deg, #ffdb9c, #d99548);
+    color: #251509;
+    border: 1px solid #e8ad65;
+    box-shadow: 0 0 12px rgba(255, 170, 80, 0.25);
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+    .catalogue-banner {
+        min-height: 220px;
+        padding: 20px;
+    }
+}
+/* Purple and gold color grading */
+
+body.catalogue-page {
+    background:
+        linear-gradient(
+            rgba(40, 12, 65, 0.45),
+            rgba(20, 8, 40, 0.75)
+        ),
+        url('/images/catalog-bg.png')
+        center / cover no-repeat fixed;
+}
+
+/* Purple banner tint */
+
+.catalogue-page .catalogue-banner {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(30, 12, 50, 0.85),
+            rgba(100, 40, 150, 0.20)
+        ),
+        url('/images/catalog-banner.png')
+        center 35% / cover no-repeat;
+
+    border: 1px solid #d6b477;
+    box-shadow: 0 0 25px rgba(170, 100, 255, 0.35);
+}
+
+/* Purple glass cards */
+
+.catalogue-page .catalogue-controls,
+.catalogue-page .character-card,
+.catalogue-page .empty-state {
+    background: rgba(38, 20, 60, 0.85);
+    border: 1px solid rgba(180, 130, 240, 0.55);
+    box-shadow: 0 0 18px rgba(150, 80, 230, 0.20);
+}
+
+.catalogue-page .character-card:hover {
+    border-color: #e5c17c;
+    box-shadow: 0 0 25px rgba(180, 100, 255, 0.45);
+}
+
+/* Subtle purple tint on character photos */
+
+.catalogue-page .character-image {
+    background: #29163e;
+}
+
+.catalogue-page .character-image img {
+    filter: sepia(10%) hue-rotate(15deg);
+}
+
+/* Purple and gold buttons */
+
+.catalogue-page .game-filter-btn.active,
+.catalogue-page .filter-apply-btn,
+.catalogue-page .character-card button {
+    background: linear-gradient(135deg, #70449c, #38204f);
+    color: #ffe4b5;
+    border: 1px solid #d6b477;
+}
+
+/* Filter fields */
+
+.catalogue-page .filter-field input,
+.catalogue-page .filter-field select {
+    background: #251536;
+    color: #f0e2ff;
+    border: 1px solid #9870cf;
+}
+/* Brighter and more vibrant background */
+
+body.catalogue-page {
+    background:
+        linear-gradient(
+            rgba(35, 10, 65, 0.15),
+            rgba(25, 10, 45, 0.35)
+        ),
+        url('/images/catalog-bg.png')
+        center / cover no-repeat fixed;
+    background-blend-mode: soft-light, normal;
+}
+
+/* Vibrant character banner */
+
+.catalogue-page .catalogue-banner {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(25, 10, 45, 0.75),
+            rgba(70, 25, 110, 0.10) 45%,
+            transparent 70%
+        ),
+        url('/images/catalog-banner.png')
+        center 35% / cover no-repeat;
+
+    border: 1px solid #e5c17c;
+    box-shadow: 0 0 25px rgba(170, 100, 255, 0.45);
+}
+
+/* Vibrant character images */
+
+.catalogue-page .character-image img {
+    filter: saturate(1.25) contrast(1.08) brightness(1.05);
+}
