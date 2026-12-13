@@ -98,6 +98,15 @@
                 <% characters.forEach(character => { %>
 
                     <article class="character-card">
+                        <% if (character.image_path) { %>
+    <div class="character-image">
+        <img
+            src="<%= character.image_path %>"
+            alt="<%= character.name %>"
+            loading="lazy"
+        >
+    </div>
+<% } %>
                         <span class="game-name">
                             <%= character.game_name %>
                         </span>

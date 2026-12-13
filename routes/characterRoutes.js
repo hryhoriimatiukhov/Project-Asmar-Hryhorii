@@ -93,6 +93,7 @@ function getFilteredCharacters(db, filters) {
             Characters.element,
             Characters.rarity,
             Characters.weapon_type,
+            Characters.image_path,
             Games.game_name
         FROM Characters
         INNER JOIN Games ON Games.game_id = Characters.game_id
@@ -140,6 +141,7 @@ function getUserCollection(db, userId) {
             Characters.element,
             Characters.rarity,
             Characters.weapon_type,
+            Characters.image_path,
             Games.game_name
         FROM Collections
         INNER JOIN Characters
